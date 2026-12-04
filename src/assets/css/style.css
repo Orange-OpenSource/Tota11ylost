@@ -312,3 +312,7 @@ a.no-focus-outline:focus {
   outline: 3px solid currentColor;
   outline-offset: 2px;
 }
+
+.alert-icon {
+  filter: grayscale(1) contrast(30) invert(1);
+}
