@@ -314,5 +314,5 @@ a.no-focus-outline:focus {
 }
 
 .alert-icon {
-  --bs-alert-border-color: #fff;
+  filter: grayscale(1) contrast(30) invert(1);
 }
