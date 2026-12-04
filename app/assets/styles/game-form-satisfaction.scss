@@ -1,0 +1,33 @@
+// Tota11y Lost - Braille small sprite CSS
+// SPDX-License-Identifier: AGPL-3.0-or-later / Copyright (c) Orange SA
+
+.satisfaction-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 1700px;
+    padding: 10px 10px 50px 10px;
+    transform: scale(6);
+    transform-origin: 0 0;
+  }
+
+  .content-width {
+    width: 100%;
+    max-width: 1300px;
+  }
+
+  .video-banner {
+    height: 350px;
+  }
+
+  .article-img {
+    width: 400px;
+  }
+
+  .quiz-input {
+    margin-left: 69%;
+  }
+  p{
+    text-align: justify
+  }

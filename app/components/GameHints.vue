@@ -12,6 +12,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   hint: [index: number]
+  available: []
 }>()
 
 const hints = useHints({
@@ -21,6 +22,10 @@ const hints = useHints({
   debug: props.debug,
   onHint: (index: number) => emit('hint', index),
 })
+
+watch(hints.hintsAvailable, (isAvailable) => {
+  if (isAvailable) emit('available')
+}, { immediate: true })
 </script>
 
 <template>
@@ -32,7 +37,7 @@ const hints = useHints({
     <div class="indicesDiv">
       <div v-for="(text, i) in hints.hintTexts.value" :key="i" role="alert">
         <h3>{{ $t(`form.hint${(i as number) + 1}Heading`) }}</h3>
-        <p :class="{ 'fs-hm': largeText }">
+        <p :class="{ 'fs-hm': largeText }" style="white-space: pre-line;">
           {{ text }}
         </p>
       </div>
