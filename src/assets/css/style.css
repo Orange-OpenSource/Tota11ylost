@@ -313,6 +313,6 @@ a.no-focus-outline:focus {
   outline-offset: 2px;
 }
 
-.alert-icon {
-  filter: grayscale(1) contrast(30) invert(1);
+.alert-icon::before {
+  filter: grayscale(1) contrast(30) invert(1);
 }
