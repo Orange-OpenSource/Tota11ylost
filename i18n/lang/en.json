@@ -33,7 +33,7 @@
       "aria-label_timerArea": "Timer area of the escape game"
     },
     "sessionCodeBadge": {
-      "label": "Code: {code}",
+      "label": "Session code: {code}",
       "aria-label_sessionCode": "Current session code: {code}"
     },
     "time": {
@@ -470,9 +470,7 @@
     "hintsAvailable": "Hints are now available.",
     "hintsAvailableNow": "Hints are available.",
     "noMoreHints": "No more hint available",
-    "nextHintIn": "Hint {index} will be activated in {duration}",
     "hintActivated": "Hint {index} activated",
-    "nextHintAfterClose": "The next hint will be activated {duration} after this message is closed.",
     "lastHint": "This was the last hint.",
     "closeHintInstructions": "To close this message, press the Escape key or activate the close button (×) at the top of the window.",
     "closeHintMessage": "Close the information message",
