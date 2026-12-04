@@ -17,7 +17,7 @@ const pages = [
   { name: 'Hearing', path: '/hearing' },
   { name: 'Hearing Simulation', path: '/hearing-simulation' },
   { name: 'Form Registration', path: '/form-registration' },
-  { name: 'Form Satisfaction', path: '/form-satisfaction' },
+  { name: 'Zoom 500', path: '/zoom-500' },
   { name: 'Scores', path: '/scores' },
 ]
 

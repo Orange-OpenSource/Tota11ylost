@@ -15,7 +15,6 @@ const error1 = ref('')
 const error2 = ref('')
 
 const showSubmitHint = ref(false)
-const submitted = ref(false)
 
 function checkAnswer1() {
   const answer = answer1.value.trim().toLowerCase()
@@ -32,8 +31,6 @@ function checkAnswer2() {
 }
 
 function onValidate() {
-  submitted.value = true
-
   error1.value = checkAnswer1()
   error2.value = checkAnswer2()
 
@@ -73,14 +70,13 @@ onBeforeUnmount(() => {
 
 <template>
   <ClientOnly>
-    <main class="satisfaction-page" data-tooltip-container>
+    <main class="zoom-500-page" data-tooltip-container>
       <div class="position-absolute top-0 start-0 mt-small ms-small">
         <Tooltip
           :text="$t('formSimu.information1')"
           label="Indice de navigation 1"
           placement="right-start"
           direction-navigation="right"
-          icon-color="black"
         />
       </div>
       <div class="content-width position-relative">
@@ -101,7 +97,6 @@ onBeforeUnmount(() => {
             label="Indice de navigation 2"
             placement="right-start"
             direction-navigation="down"
-            icon-color="white"
           />
         </div>
       </div>
@@ -138,7 +133,6 @@ onBeforeUnmount(() => {
             label="Indice de navigation 3"
             placement="left-start"
             direction-navigation="left"
-            icon-color="black"
           />
         </p>
 
@@ -171,7 +165,6 @@ onBeforeUnmount(() => {
             label="Indice de navigation 5"
             placement="right-start"
             direction-navigation="right"
-            icon-color="black"
           /> {{ $t('formSimu.biography4') }}
         </p>
         <p class="mw-none clearfix">
@@ -182,7 +175,6 @@ onBeforeUnmount(() => {
               label="Indice de navigation 6"
               placement="bottom"
               direction-navigation="down"
-              icon-color="black"
             />
           </span>
         </p>
@@ -202,7 +194,6 @@ onBeforeUnmount(() => {
               :text="$t('formSimu.information9')"
               label="Indice de navigation 9"
               placement="right-start"
-              icon-color="black"
               :interactive="false"
               direction-navigation="up"
               :offset="[0, 20]"
@@ -225,7 +216,6 @@ onBeforeUnmount(() => {
               label="Indice de navigation 7"
               placement="left-start"
               direction-navigation="left"
-              icon-color="black"
             />
           </div>
           <div class="text-input quiz-input">
@@ -237,7 +227,7 @@ onBeforeUnmount(() => {
                 type="text"
                 class="text-input-field"
                 :aria-invalid="!!error1"
-                :aria-describedby="error1"
+                aria-describedby="error-1"
                 required
               >
             </div>
@@ -251,7 +241,6 @@ onBeforeUnmount(() => {
             :text="$t('formSimu.information8')"
             label="Indice de navigation 8"
             placement="right-start"
-            icon-color="black"
             direction-navigation="up"
           />
           <fieldset class="control-items-list">
@@ -292,11 +281,10 @@ onBeforeUnmount(() => {
             :text="$t('formSimu.information10')"
             label="Indice de navigation 10"
             placement="right-start"
-            icon-color="black"
           />
         </div>
       </form>
-      <div class="w-100 d-flex justify-start">
+      <div class="w-100 d-flex">
         <GameHints
           page-id="formSatisfaction"
           large-text
@@ -310,11 +298,11 @@ onBeforeUnmount(() => {
   </ClientOnly>
 </template>
 
-<style scoped lang="scss" src="~/assets/styles/game-form-satisfaction.scss"></style>
+<style scoped lang="scss" src="~/assets/styles/game-zoom-500.scss"></style>
 
 <style>
 /* Prolonge le fond du header du site vers la droite, uniquement sur cette page */
-body:has(.satisfaction-page) header {
+body:has(.zoom-500-page) header {
   box-shadow: 0 0 0 50000px #000;
   clip-path: inset(0 -50000px 0 0);
 }
