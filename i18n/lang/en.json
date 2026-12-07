@@ -589,6 +589,8 @@
     "rulesHeading": "Rules",
     "rule1": "Read carefully and answer the contrast quiz correctly.",
     "rule2": "If you answer incorrectly, the answers are shuffled again.",
-    "wrongAnswer": "Wrong answer, yet everything is written."
+    "wrongAnswer": "Wrong answer, yet everything is written.",
+    "readyTitle": "Are you ready?",
+    "readyButton": "Start"
   }
 }

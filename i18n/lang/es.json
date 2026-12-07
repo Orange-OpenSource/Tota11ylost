@@ -591,6 +591,8 @@
     "rulesHeading": "Reglas",
     "rule1": "Lee atentamente y responde correctamente al cuestionario sobre el contraste.",
     "rule2": "Si respondes incorrectamente, las respuestas se vuelven a mezclar.",
-    "wrongAnswer": "Respuesta incorrecta, aunque todo está escrito."
+    "wrongAnswer": "Respuesta incorrecta, aunque todo está escrito.",
+    "readyTitle": "¿Está listo?",
+    "readyButton": "Empezar"
   }
 }

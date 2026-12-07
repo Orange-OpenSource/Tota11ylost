@@ -1,0 +1,31 @@
+.questions {
+  min-height: 2lh;
+  font-size: 1.5em;
+}
+
+.answer-buttons {
+  --bs-btn-min-height: 90px;
+}
+
+@media (min-width: 736px) {
+  .wrong-answer {
+    width: 40%;
+  }
+}
+
+.wrong-answer-icon {
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.modal {
+  --bs-modal-bg: var(--bs-color-bg-primary);
+  --bs-modal-content-padding: 24px;
+  --bs-modal-header-padding: 0;
+  --bs-modal-padding: 16px 0 0;
+}
+
+.modal :deep(.modal-title) {
+  font-size: var(--bs-font-size-heading-large);
+}

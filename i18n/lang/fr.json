@@ -554,16 +554,16 @@
     "content_description": "Page de description du contraste et de la simulation d'un contraste faible",
     "pageTitle": "Contraste",
     "questionFinal": "Question Finale :Quel est le rapport minimum de contraste pour un texte normal ?",
-    "indicetitle": "Les indices pour la question final :",
-    "question1": "Question 1 :Qui peut être concerné par un mauvais contraste ?",
+    "explanationTitle": "Les indices pour la question final :",
+    "question1": "Qui peut être concerné par un mauvais contraste ?",
     "question2": "La taille du texte influence-t-elle le niveau de contraste nécessaire ?",
-    "question3": "Question 3 :La couleur seule peut-elle garantir une bonne lisibilité ?",
-    "hints": [
-      "Bonne réponse ! Un contraste insuffisant peut gêner tout le monde. Un texte peu contrasté est plus difficile à lire, notamment en cas de déficience visuelle, de fatigue, de forte luminosité ou sur un écran de mauvaise qualité.",
-      "Bonne réponse ! Le contraste nécessaire dépend notamment de la taille du texte. Un texte plus grand et plus épais peut rester lisible avec un contraste légèrement plus faible.",
-      "Bonne réponse ! Ce n'est donc pas seulement le choix des couleurs qui compte, mais le contraste entre elles."
+    "question3": "La couleur seule peut-elle garantir une bonne lisibilité ?",
+    "explanations": [
+      "Un contraste insuffisant peut gêner tout le monde. Un texte peu contrasté est plus difficile à lire, notamment en cas de déficience visuelle, de fatigue, de forte luminosité ou sur un écran de mauvaise qualité.",
+      "Le contraste nécessaire dépend notamment de la taille du texte. Un texte plus grand et plus épais peut rester lisible avec un contraste légèrement plus faible.",
+      "Ce n'est pas seulement le choix des couleurs qui compte, mais le contraste entre elles."
     ],
-    "hintTitles": [
+    "explanationTitles": [
       "Tout le monde peut être concerné",
       "La taille du texte compte",
       "La couleur ne suffit pas"
@@ -586,6 +586,9 @@
     "rulesHeading": "Règles",
     "rule1": "Lisez attentivement et répondez correctement au questionnaire sur le contraste.",
     "rule2": "En cas d'erreur, les réponses sont à nouveau mélangées ",
-    "wrongAnswer": "Mauvaise réponse, pourtant tout est écrit."
+    "wrongAnswer": "Mauvaise réponse, pourtant tout est écrit.",
+    "goodAnswer": "Bonne réponse",
+    "readyTitle": "Êtes-vous prêt ?",
+    "readyButton": "Commencer"
   }
 }
