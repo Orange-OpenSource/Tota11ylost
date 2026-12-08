@@ -421,7 +421,7 @@
     "pageTitle": "Formulaire avec vérification",
     "content_description": "Page de simulation d'un formulaire avec un handicap visuel (zoom à 500%+)",
     "timer": "00:00:00",
-    "information1": "Vous êtes malvoyant et vous utilisez une loupe logicielle à 500 % pour naviguer.\nAvoir une vue d'ensemble d'une page web devient difficile…\n",
+    "information1": "Vous êtes malvoyant et vous utilisez une loupe logicielle à 500 % pour naviguer.\nTout est plus grand, mais étrangement, vous en voyez beaucoup moins…\nAvoir une vue d'ensemble de la page devient un véritable défi…\n",
     "information2": "Votre objectif : trouver et remplir correctement les champs du formulaire.\nCes infobulles vont vous guider : elles donnent des informations et indiquent la direction à suivre.\nLa suite vers le bas.\n",
     "information3": "Avec un zoom, lire une seule ligne oblige à faire défiler l'écran de gauche à droite.\nUne infobulle placée au bout de la ligne évite de chercher la suite.\nRepérez maintenant l'image, vers la gauche.\n",
     "information4": "Avec le zoom, on ne voit qu'un morceau de l'image à la fois.\n Grâce à sa légende, juste en dessous, on peut connaitre le contexte sans avoir à parcourir toute l'image.\nContinuez vers le bas.\n",
