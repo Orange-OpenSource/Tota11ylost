@@ -149,7 +149,6 @@ onBeforeUnmount(() => {
               :text="$t('formSimu.information4')"
               label="Indice de navigation 4"
               direction-navigation="down"
-              :offset="[0, 50]"
             />
           </span>
           {{ $t('formSimu.biography1') }}
