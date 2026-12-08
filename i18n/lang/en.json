@@ -425,7 +425,7 @@
     "content_description": "Simulation of a form for a person with a visual impairment (500%+ zoom)",
     "timer": "00:00:00",
     "information1": "You have low vision and use a screen magnifier set to 500% to navigate.\nEverything is bigger, yet strangely, you can see much less…\nGetting an overview of the page becomes a real challenge…\n",
-    "information2": "Your goal: find and correctly fill in the form fields.\nThese tooltips will guide you: they give you information and show you which way to go.\nNext step: down.\n",
+    "information2": "Your goal: find the form and fill it in correctly.\nDon't worry, these little tooltips are here to guide you and save you a few detours. Just a few.\nHead down to continue.\n",
     "information3": "When zoomed in, reading a single line means scrolling the screen from left to right.\nA tooltip placed at the end of the line saves you from searching for what comes next.\nNow find the image, to the left.\n",
     "information4": "When zoomed in, you only see part of the image at a time.\nThanks to its caption, just below, you can understand the context without having to scan the whole image.\nKeep going down.\n",
     "information5": "Important information is often buried in long paragraphs.\nA well-placed tooltip highlights it, right next to the relevant text.\nNext step: to the right.\n",
