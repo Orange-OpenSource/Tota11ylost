@@ -22,14 +22,14 @@ const answersGrid = ref<HTMLElement | null>(null)
 const questionTitle = ref<HTMLElement | null>(null)
 
 const questions = computed(() => [
-  { texte: t('contrast.question1'), choix: [t('contrast.choice1'), t('contrast.choice2'), t('contrast.choice3')], reponse: t('contrast.choice2'), explanation: t('contrast.explanations.0'), explanationTitle: t('contrast.explanationTitles.0') },
-  { texte: t('contrast.question2'), choix: [t('contrast.choice4'), t('contrast.choice5'), t('contrast.choice6')], reponse: t('contrast.choice4'), explanation: t('contrast.explanations.1'), explanationTitle: t('contrast.explanationTitles.1') },
-  { texte: t('contrast.question3'), choix: [t('contrast.choice7'), t('contrast.choice8'), t('contrast.choice9')], reponse: t('contrast.choice9'), explanation: t('contrast.explanations.2'), explanationTitle: t('contrast.explanationTitles.2') },
+  { text: t('contrast.question1'), choices: [t('contrast.choice1'), t('contrast.choice2'), t('contrast.choice3')], answer: t('contrast.choice2'), explanation: t('contrast.explanations.0'), explanationTitle: t('contrast.explanationTitles.0'), wrongExplanation: t('contrast.wrongExplanations.0') },
+  { text: t('contrast.question2'), choices: [t('contrast.choice4'), t('contrast.choice5'), t('contrast.choice6')], answer: t('contrast.choice4'), explanation: t('contrast.explanations.1'), explanationTitle: t('contrast.explanationTitles.1'), wrongExplanation: t('contrast.wrongExplanations.1') },
+  { text: t('contrast.question3'), choices: [t('contrast.choice7'), t('contrast.choice8'), t('contrast.choice9')], answer: t('contrast.choice9'), explanation: t('contrast.explanations.2'), explanationTitle: t('contrast.explanationTitles.2'), wrongExplanation: t('contrast.wrongExplanations.2') },
 ])
 const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])
 const isLastQuestion = computed(() => currentQuestionIndex.value >= questions.value.length - 1)
 const buttonDefs = computed<ButtonDef[]>(() => {
-  const choices = currentQuestion.value?.choix ?? []
+  const choices = currentQuestion.value?.choices ?? []
   const shuffledChoices = [...choices].sort(() => Math.random() - 0.5)
 
   return shuffledChoices.map((choice, index) => ({
@@ -46,7 +46,7 @@ async function startGame() {
 }
 
 async function handleButtonClick(selectedLabel: string) {
-  if (selectedLabel === currentQuestion.value?.reponse) {
+  if (selectedLabel === currentQuestion.value?.answer) {
     showError.value = false
     modalVisible.value = true
     return
@@ -62,7 +62,6 @@ async function handleButtonClick(selectedLabel: string) {
 
 async function onExplanationModalHidden() {
   modalVisible.value = false
-
   if (isLastQuestion.value) {
     goToNextPage()
     return
@@ -117,7 +116,7 @@ onUnmounted(() => {
         tabindex="-1"
         class="questions"
       >
-        {{ currentQuestion?.texte }}
+        {{ currentQuestion?.text }}
       </h3>
       <div ref="answersGrid" class="w-100 row row-cols-1 md:row-cols-3 gx-medium gy-medium ">
         <div v-for="btn in buttonDefs" :key="btn.id" class="col">
@@ -145,7 +144,7 @@ onUnmounted(() => {
             />
           </svg>
           <p class="fw-bold m-none">
-            {{ $t('contrast.wrongAnswer') }}
+            {{ currentQuestion?.wrongExplanation }}
           </p>
         </div>
       </div>

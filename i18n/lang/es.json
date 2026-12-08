@@ -560,12 +560,12 @@
     "pageTitle": "Contraste",
     "questionFinal": "Pregunta Final: ¿Cuál es la relación de contraste mínima para el texto normal?",
     "indicetitle": "Las pistas para la pregunta final :",
-    "hints": [
+    "explanations": [
       "¡Correcto! Un contraste insuficiente puede afectar a todo el mundo. Un texto con poco contraste es más difícil de leer, especialmente en caso de discapacidad visual, cansancio, luz intensa o en una pantalla de mala calidad. Un buen contraste mejora la legibilidad para todos.",
       "¡Correcto! El contraste necesario depende, entre otros factores, del tamaño del texto. Un texto más grande y grueso puede seguir siendo legible con un contraste ligeramente inferior.",
       "¡Correcto! Dos colores diferentes no tienen necesariamente un contraste suficiente. Dos colores pueden parecer fáciles de distinguir y, aun así, tener niveles de luminosidad similares, lo que dificulta la lectura del contenido. No solo importa la elección de los colores, sino también el contraste entre ellos."
     ],
-    "hintTitles": [
+    "explanationTitles": [
       "El contraste puede afectar a todo el mundo",
       "El tamaño del texto importa",
       "El color por sí solo no es suficiente"
@@ -591,7 +591,12 @@
     "rulesHeading": "Reglas",
     "rule1": "Lee atentamente y responde correctamente al cuestionario sobre el contraste.",
     "rule2": "Si respondes incorrectamente, las respuestas se vuelven a mezclar.",
-    "wrongAnswer": "Respuesta incorrecta, aunque todo está escrito.",
+    "wrongExplanations": [
+      "Una pantalla bajo la luz directa del sol, una habitación muy iluminada o incluso la fatiga visual. ¿Es necesario tener una discapacidad visual para verse afectado por un contraste insuficiente?",
+      "¿No es más fácil leer un texto de mayor tamaño?",
+      "Dos colores diferentes no son necesariamente fáciles de distinguir. Más allá de la elección de los colores, ¿qué otro factor podría influir en la legibilidad de un texto?"
+    ],
+    "goodAnswer": "respuesta correcta",
     "readyTitle": "¿Está listo?",
     "readyButton": "Empezar"
   }

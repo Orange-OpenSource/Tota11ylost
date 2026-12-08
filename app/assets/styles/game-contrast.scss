@@ -7,12 +7,6 @@
   --bs-btn-min-height: 90px;
 }
 
-@media (min-width: 736px) {
-  .wrong-answer {
-    width: 40%;
-  }
-}
-
 .wrong-answer-icon {
   flex-shrink: 0;
   width: 1.25em;

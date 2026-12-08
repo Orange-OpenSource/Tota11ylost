@@ -557,7 +557,7 @@
     "explanationTitle": "Les indices pour la question final :",
     "question1": "Qui peut être concerné par un mauvais contraste ?",
     "question2": "La taille du texte influence-t-elle le niveau de contraste nécessaire ?",
-    "question3": "La couleur seule peut-elle garantir une bonne lisibilité ?",
+    "question3": "La couleur du texte seule peut-elle garantir une bonne lisibilité ?",
     "explanations": [
       "Un contraste insuffisant peut gêner tout le monde. Un texte peu contrasté est plus difficile à lire, notamment en cas de déficience visuelle, de fatigue, de forte luminosité ou sur un écran de mauvaise qualité.",
       "Le contraste nécessaire dépend notamment de la taille du texte. Un texte plus grand et plus épais peut rester lisible avec un contraste légèrement plus faible.",
@@ -580,13 +580,17 @@
     "next": "valider",
     "descriptionHeading": "Description",
     "descriptionText1": "La navigation sur internet est un défi pour une personne ayant des problèmes de contraste. Une conception graphique mal optimisée, avec des contrastes insuffisants entre le texte et l'arrière-plan ou entre des éléments interactifs, peut rendre certains contenus totalement inaccessibles.",
-    "descriptionText2": "Une attention particulière aux règles d'accessibilité (WCAG), notamment sur les ratios de contraste,est essentielle pour rendre une interface utilisable dans ce contexte.",
+    "descriptionText2": "Une attention particulière aux règles d'accessibilité (WCAG), notamment sur les ratios de contraste, est essentielle pour rendre une interface utilisable dans ce contexte.",
     "userTypeHeading": "Le type d'utilisateur que vous incarnez",
     "userTypeText": "Vous êtes dans la peau d'une personne ayant des problèmes de contraste. Les éléments visuels qui manquent de différenciation entre les teintes claires et foncées sont presque invisibles pour vous. Les zones de texte gris clair sur fond blanc, ou les boutons pastel sur un arrière-plan de couleur similaire, vous posent de sérieux défis.",
     "rulesHeading": "Règles",
     "rule1": "Lisez attentivement et répondez correctement au questionnaire sur le contraste.",
     "rule2": "En cas d'erreur, les réponses sont à nouveau mélangées ",
-    "wrongAnswer": "Mauvaise réponse, pourtant tout est écrit.",
+    "wrongExplanations": [
+      "Un écran en plein soleil, une pièce très lumineuse ou encore la fatigue visuelle. Faut-il nécessairement avoir une déficience visuelle pour être gêné par un mauvais contraste ?.",
+      "Un texte plus grand n'est-il pas plus facile à lire ",
+      "Au-delà du choix de la couleur du texte, quelle autre caractéristique pourrait influencer la lisibilité d'un texte ?"
+    ],
     "goodAnswer": "Bonne réponse",
     "readyTitle": "Êtes-vous prêt ?",
     "readyButton": "Commencer"
