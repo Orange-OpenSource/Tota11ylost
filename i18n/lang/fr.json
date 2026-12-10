@@ -614,5 +614,99 @@
     "rule1": "Lisez attentivement et répondez correctement au questionnaire sur le contraste.",
     "rule2": "En cas d'erreur, les réponses sont à nouveau mélangées ",
     "wrongAnswer": "Mauvaise réponse, pourtant tout est écrit."
+  },
+  "falc": {
+    "tabTitle": "FALC - Tota11y Lost",
+    "pageTitle": "Handicap cognitif",
+    "rulesHeading": "Règles",
+    "descriptionHeading": "Description",
+    "nextTest": "Passer à l'épreuve suivante",
+    "intro": {
+      "introductionHeading": "Introduction",
+      "descriptionText1": "Cet escape game a pour objectif de vous offrir une expérience immersive, vous sensibilisant plus particulièrement aux défis auxquels sont confrontés les personnes en situation de handicap numérique.",
+      "descriptionText2": "Vous devrez donc, ici, résoudre les énigmes et les défis un à un, surmonter des obstacles liés à l'accessibilité et à l'ergonomie pour avancer dans le jeu.",
+      "rule1": "Il est attendu de chaque participant qu'il maximise sa progression au sein du parcours proposé, tout en minimisant le délai nécessaire à l'accomplissement des différentes épreuves, et ce, sans recourir à quelque dispositif d'assistance technologique que ce soit.",
+      "rule2": "À chaque nouvelle phase de progression, une problématique spécifique vous sera soumise, prenant la forme d'une énigme dont les modalités de résolution seront intrinsèquement associées à une ou plusieurs situations de déficience fonctionnelle, sensorielle ou cognitive.",
+      "rule3": "L'accession aux étapes subséquentes sera subordonnée à la résolution préalable des difficultés rencontrées, conformément aux modalités interactionnelles propres à chacune des épreuves.",
+      "falcHeading": "Ces règles vous semble difficile à comprendre ?",
+      "falcSubtitle": "Essayons de le rendre plus facile à lire et à comprendre (FALC) !",
+      "falcText1": "Vous devrez choisir la formulation la plus claire parmi les propositions.",
+      "falcText2": "Chaque bonne réponse permettra de simplifier une partie du texte.",
+      "startButton": "Commencer"
+    },
+    "quiz": {
+      "instruction": "Sélectionnez la bonne réponse.",
+      "validateButton": "Valider",
+      "retryButton": "Recommencer",
+      "nextQuizButton": "Continuer",
+      "tagTitle": "Texte {current} / {total}",
+      "tagTitleSr": "Texte {current} sur {total}",
+      "noSelection": "Veuillez sélectionner une option",
+      "wrongAnswer": "Mauvaise réponse",
+      "correctAnswer": "Bonne réponse",
+      "question": "Quelle proposition est la plus adaptée au FALC ?",
+      "steps": [
+        {
+          "text": "Il est attendu de chaque participant qu'il maximise sa progression au sein du parcours proposé, tout en minimisant le délai nécessaire à l'accomplissement des différentes épreuves, et ce, sans recourir à quelque dispositif d'assistance technologique que ce soit.",
+          "goodExplanation": "Bien joué, t'es trop fort ! ",
+          "choices": [
+            {
+              "label": "Vous devez progresser rapidement dans le jeu et réussir un maximum d'épreuves sans utiliser d'outils d'assistance technique.",
+              "explanation": "La formulation rassemble trois consignes et « assistance technique » peut être difficile à comprendre."
+            },
+            {
+              "label": "Vous devez réussir les épreuves en faisant le meilleur temps possible, tout en évitant l'utilisation de moyens d'assistance technologique.",
+              "explanation": "La phrase est longue et les expressions « meilleur temps possible » et « assistance technologique » peuvent manquer de clarté."
+            },
+            {
+              "label": "Vous devez avancer le plus loin possible dans le jeu. Essayez d'aller le plus vite possible. Pour ce jeu, n'utilisez pas d'outils d'aide technique.",
+              "explanation": "D , la réponse D."
+            }
+          ]
+        },
+        {
+          "text": "À chaque nouvelle phase de progression, une problématique spécifique vous sera soumise, prenant la forme d'une énigme dont les modalités de résolution seront intrinsèquement associées à une ou plusieurs situations de déficience fonctionnelle, sensorielle ou cognitive.",
+          "goodExplanation": "Bien joué, t'es trop fort ! ",
+          "choices": [
+            {
+              "label": "À chaque étape, une nouvelle énigme vous sera proposée pour vous confronter à une ou plusieurs situations de handicap et tester votre capacité à la résoudre.",
+              "explanation": "La phrase est longue, abstraite et contient plusieurs informations imbriquées."
+            },
+            {
+              "label": "À chaque étape, vous aurez une énigme à résoudre. Cette énigme vous fera découvrir une ou plusieurs difficultés liées au handicap.",
+              "explanation": "D , la réponse D."
+            },
+            {
+              "label": "Vous devrez résoudre des énigmes sur les différentes déficiences, notamment visuelles, auditives, motrices ou cognitives, à chaque nouvelle étape.",
+              "explanation": "La proposition utilise des catégories techniques et rassemble de nombreuses informations dans une phrase."
+            }
+          ]
+        },
+        {
+          "text": "L'accession aux étapes subséquentes sera subordonnée à la résolution préalable des difficultés rencontrées, conformément aux modalités interactionnelles propres à chacune des épreuves.",
+          "goodExplanation": "Bien joué, t'es trop fort ! ",
+          "choices": [
+            {
+              "label": "Vous devez réussir chaque épreuve pour avancer. Chaque épreuve a ses propres règles.",
+              "explanation": "D , la réponse D."
+            },
+            {
+              "label": "Le passage aux étapes suivantes nécessite la validation des épreuves précédentes, selon les règles de chacune d'elles.",
+              "explanation": "La phrase emploie des mots administratifs comme « nécessite » et « validation »."
+            },
+            {
+              "label": "Pour continuer le jeu, il est nécessaire de résoudre les difficultés et de suivre les instructions spécifiques à chaque épreuve proposée.",
+              "explanation": "La phrase reste longue et contient des termes abstraits comme « instructions spécifiques »."
+            }
+          ]
+        }
+      ]
+    },
+    "summary": {
+      "title": "Résultat de la simplification",
+      "rule1": "Vous devez avancer le plus loin possible dans le jeu. Essayez d'aller le plus vite possible. Pour ce jeu, n'utilisez pas d'outils d'aide technique.",
+      "rule2": "À chaque étape, vous aurez une énigme à résoudre. Cette énigme vous fera découvrir une ou plusieurs difficultés liées au handicap.",
+      "rule3": "Vous devez réussir chaque épreuve pour avancer. Chaque épreuve a ses propres règles."
+    }
   }
 }

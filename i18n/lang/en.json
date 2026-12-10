@@ -617,5 +617,99 @@
     "rule1": "Read carefully and answer the contrast quiz correctly.",
     "rule2": "If you answer incorrectly, the answers are shuffled again.",
     "wrongAnswer": "Wrong answer, yet everything is written."
+  },
+  "falc": {
+    "tabTitle": "Easy Read - Tota11y Lost",
+    "pageTitle": "Cognitive disability",
+    "rulesHeading": "Rules",
+    "descriptionHeading": "Description",
+    "nextTest": "Go to the next challenge",
+    "intro": {
+      "introductionHeading": "Introduction",
+      "descriptionText1": "This escape game aims to offer you an immersive experience, raising your awareness of the challenges faced by people with disabilities in the digital world.",
+      "descriptionText2": "Here, you will solve the puzzles and challenges one by one, overcoming accessibility and usability obstacles to progress through the game.",
+      "rule1": "Each participant is expected to maximise their progression through the proposed course while minimising the time required to complete the various challenges, without resorting to any assistive technology device whatsoever.",
+      "rule2": "At each new phase of progression, a specific problem will be submitted to you, taking the form of a puzzle whose resolution modalities will be intrinsically associated with one or more situations of functional, sensory or cognitive impairment.",
+      "rule3": "Access to subsequent stages shall be conditional upon the prior resolution of the difficulties encountered, in accordance with the interactional modalities specific to each of the challenges.",
+      "falcHeading": "Do these rules seem hard to understand?",
+      "falcSubtitle": "Let's make them easier to read and understand (Easy Read)!",
+      "falcText1": "You will have to choose the clearest wording among the options.",
+      "falcText2": "Each correct answer will simplify part of the text.",
+      "startButton": "Start"
+    },
+    "quiz": {
+      "instruction": "Select the correct answer.",
+      "validateButton": "Submit",
+      "retryButton": "Try again",
+      "nextQuizButton": "Continue",
+      "tagTitle": "Text {current} / {total}",
+      "tagTitleSr": "Text {current} of {total}",
+      "noSelection": "Please select an option",
+      "wrongAnswer": "Wrong answer",
+      "correctAnswer": "Correct answer",
+      "question": "Which option best follows Easy Read guidelines?",
+      "steps": [
+        {
+          "text": "Each participant is expected to maximise their progression through the proposed course while minimising the time required to complete the various challenges, without resorting to any assistive technology device whatsoever.",
+          "goodExplanation": "Well done, you're brilliant!",
+          "choices": [
+            {
+              "label": "You must progress quickly through the game and complete as many challenges as possible without using assistive technology tools.",
+              "explanation": "This wording combines three instructions, and “assistive technology” can be hard to understand."
+            },
+            {
+              "label": "You must complete the challenges in the best possible time, while avoiding the use of technological assistance.",
+              "explanation": "The sentence is long, and the phrases “best possible time” and “technological assistance” may be unclear."
+            },
+            {
+              "label": "You must go as far as possible in the game. Try to go as fast as possible. In this game, do not use technical help tools.",
+              "explanation": "D, answer D."
+            }
+          ]
+        },
+        {
+          "text": "At each new phase of progression, a specific problem will be submitted to you, taking the form of a puzzle whose resolution modalities will be intrinsically associated with one or more situations of functional, sensory or cognitive impairment.",
+          "goodExplanation": "Well done, you're brilliant!",
+          "choices": [
+            {
+              "label": "At each stage, a new puzzle will be given to you to confront you with one or more disability situations and test your ability to solve it.",
+              "explanation": "The sentence is long, abstract and contains several nested pieces of information."
+            },
+            {
+              "label": "At each stage, you will have a puzzle to solve. This puzzle will show you one or more difficulties linked to disability.",
+              "explanation": "D, answer D."
+            },
+            {
+              "label": "At each new stage, you will have to solve puzzles about the different impairments, including visual, hearing, motor or cognitive ones.",
+              "explanation": "This option uses technical categories and packs a lot of information into one sentence."
+            }
+          ]
+        },
+        {
+          "text": "Access to subsequent stages shall be conditional upon the prior resolution of the difficulties encountered, in accordance with the interactional modalities specific to each of the challenges.",
+          "goodExplanation": "Well done, you're brilliant!",
+          "choices": [
+            {
+              "label": "You must pass each challenge to move on. Each challenge has its own rules.",
+              "explanation": "D, answer D."
+            },
+            {
+              "label": "Progression to the next stages requires the validation of the previous challenges, according to the rules of each one.",
+              "explanation": "The sentence uses formal words like “requires” and “validation”."
+            },
+            {
+              "label": "To continue the game, it is necessary to resolve the difficulties and follow the specific instructions for each challenge.",
+              "explanation": "The sentence is still long and contains abstract terms like “specific instructions”."
+            }
+          ]
+        }
+      ]
+    },
+    "summary": {
+      "title": "Simplification result",
+      "rule1": "You must go as far as possible in the game. Try to go as fast as possible. In this game, do not use technical help tools.",
+      "rule2": "At each stage, you will have a puzzle to solve. This puzzle will show you one or more difficulties linked to disability.",
+      "rule3": "You must pass each challenge to move on. Each challenge has its own rules."
+    }
   }
 }
