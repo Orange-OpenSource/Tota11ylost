@@ -144,10 +144,11 @@ onBeforeUnmount(() => {
           Biographie
         </h2>
         <p class="mw-none position-relative">
-          <span class="position-absolute top-0 end-100 me-large mt-small">
+          <span class="position-absolute top-0 start-0 translate-middle-y">
             <Tooltip
               :text="$t('formSimu.information4')"
               label="Indice de navigation 4"
+              placement="bottom"
               direction-navigation="down"
             />
           </span>
