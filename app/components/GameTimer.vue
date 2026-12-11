@@ -26,9 +26,8 @@ const accessibleTime = computed(() => {
   <div class="d-flex align-items-center gap-2 lg:pe-3xlarge" :role="isFinal ? undefined : 'timer'" :aria-label="$t('common.timer.aria-label_timerArea')">
     <!-- OUDS Tag with timer icon -->
     <p
-      class="tag"
-      :class="isFinal ? '' : 'tag-muted'"
-      :style="!isFinal ? 'background-color: var(--bs-color-always-white); color: var(--bs-color-always-black); margin-right: auto;' : 'background-color: var(--bs-color-always-black); color: var(--bs-color-always-white); margin-right: auto;'"
+      class="tag me-auto"
+      :class="isFinal ? 'bg-always-black text-always-white' : 'bg-always-white text-always-black tag-muted'"
       :aria-label="`${t('common.timer.title')}: ${timer.displayTime}`"
     >
       <img src="/game-assets/timer.svg" alt="Chronomètre" style="width: 1.5em; height: 1.5em; display: inline-block; margin-right: 0.5em; vertical-align: middle; image-rendering: smooth;">

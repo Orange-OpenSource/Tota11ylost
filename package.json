@@ -47,6 +47,8 @@
     "*.{js,ts,vue,json,md,yml}": "eslint --cache --fix"
   },
   "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "boosted": "^5.3.8",
     "firebase": "^12.14.0",
     "pinia": "^3.0.4"
   }
