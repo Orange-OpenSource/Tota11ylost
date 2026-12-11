@@ -450,6 +450,7 @@
     "question1": "What is the name of the person featured in the article?",
     "question2": "Which bill was her portrait supposed to appear on?",
     "validateButton": "submit",
+    "labelInput1": "Name",
     "errorRequired": "This field is required.",
     "errorRequiredChoice": "Please select an option.",
     "errorWrongAnswer": "The answer is not correct, please try again."

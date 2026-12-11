@@ -451,6 +451,7 @@
     "requiredInfo": "Campos obligatorios ",
     "question1": "¿Cómo se llama la persona presentada en el artículo?",
     "question2": "¿En qué billete debía aparecer su retrato?",
+    "labelInput1": "Nombre",
     "validateButton": "validar",
     "errorRequired": "Este campo es obligatorio.",
     "errorRequiredChoice": "Seleccione una opción.",

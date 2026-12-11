@@ -221,12 +221,13 @@ onBeforeUnmount(() => {
           </div>
           <div class="text-input quiz-input">
             <div class="text-input-container text-input-container-outlined">
-              <label for="answer_1">{{ $t('formSimu.question1') }}</label>
+              <label for="answer_1">{{ $t('formSimu.labelInput1') }}</label>
               <input
                 id="answer_1"
                 v-model="answer1"
                 type="text"
                 class="text-input-field"
+                placeholder=""
                 :aria-invalid="!!error1"
                 aria-describedby="error-1"
                 required

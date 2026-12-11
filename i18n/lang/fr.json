@@ -446,6 +446,7 @@
     "requiredInfo": "Champs obligatoires ",
     "question1": "Comment s'appelle la personne présentée dans l'article ?",
     "question2": "Sur quel billet son portrait devait-il apparaître ?",
+    "labelInput1": "Nom",
     "validateButton": "valider",
     "errorRequired": "Le champ est requis.",
     "errorRequiredChoice": "Veuillez sélectionner un choix.",
