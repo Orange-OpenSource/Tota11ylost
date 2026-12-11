@@ -23,7 +23,7 @@ const accessibleTime = computed(() => {
 </script>
 
 <template>
-  <div class="d-flex align-items-center gap-2 lg:pe-3xlarge" :role="isFinal ? undefined : 'timer'" :aria-label="$t('common.timer.aria-label_timerArea')">
+  <div class="d-flex align-items-center gap-2" :role="isFinal ? undefined : 'timer'" :aria-label="$t('common.timer.aria-label_timerArea')">
     <!-- OUDS Tag with timer icon -->
     <p
       class="tag me-auto"

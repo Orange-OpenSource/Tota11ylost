@@ -19,3 +19,4 @@ Guillaume PÉRÉ <guillaume.pere@orange.com>
 Yoann ROSELIER <yoann.roselier@orange.com>
 Clara MARCHAL<clara.marchal@orange.com>
 Eric Junior SONGO GUEFACK <ericjunior.songoguefack@orange.com>
+Julien Miossec <julien.miossec@orange.com>
