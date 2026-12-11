@@ -626,5 +626,99 @@
     "goodAnswer": "respuesta correcta",
     "readyTitle": "¿Está listo?",
     "readyButton": "Empezar"
+  },
+  "falc": {
+    "tabTitle": "Lectura Fácil - Tota11y Lost",
+    "pageTitle": "Discapacidad cognitiva",
+    "rulesHeading": "Reglas",
+    "descriptionHeading": "Descripción",
+    "nextTest": "Pasar a la siguiente prueba",
+    "intro": {
+      "introductionHeading": "Introducción",
+      "descriptionText1": "Este escape game tiene como objetivo ofrecerle una experiencia inmersiva, sensibilizándole especialmente sobre los retos a los que se enfrentan las personas con discapacidad en el entorno digital.",
+      "descriptionText2": "Aquí deberá resolver los enigmas y los retos uno a uno, superando obstáculos relacionados con la accesibilidad y la ergonomía para avanzar en el juego.",
+      "rule1": "Se espera de cada participante que maximice su progresión en el recorrido propuesto, minimizando al mismo tiempo el plazo necesario para la realización de las distintas pruebas, y ello sin recurrir a dispositivo alguno de asistencia tecnológica.",
+      "rule2": "En cada nueva fase de progresión, se le someterá una problemática específica, que adoptará la forma de un enigma cuyas modalidades de resolución estarán intrínsecamente asociadas a una o varias situaciones de deficiencia funcional, sensorial o cognitiva.",
+      "rule3": "El acceso a las etapas subsiguientes quedará supeditado a la resolución previa de las dificultades encontradas, de conformidad con las modalidades interaccionales propias de cada una de las pruebas.",
+      "falcHeading": "¿Estas reglas le parecen difíciles de entender?",
+      "falcSubtitle": "¡Intentemos que sean más fáciles de leer y entender (Lectura Fácil)!",
+      "falcText1": "Deberá elegir la formulación más clara entre las propuestas.",
+      "falcText2": "Cada respuesta correcta simplificará una parte del texto.",
+      "startButton": "Empezar"
+    },
+    "quiz": {
+      "instruction": "Seleccione la respuesta correcta.",
+      "validateButton": "Validar",
+      "retryButton": "Reintentar",
+      "nextQuizButton": "Continuar",
+      "tagTitle": "Texto {current} / {total}",
+      "tagTitleSr": "Texto {current} de {total}",
+      "noSelection": "Seleccione una opción",
+      "wrongAnswer": "Respuesta incorrecta",
+      "correctAnswer": "Respuesta correcta",
+      "question": "¿Qué propuesta se ajusta mejor a la Lectura Fácil?",
+      "steps": [
+        {
+          "text": "Se espera de cada participante que maximice su progresión en el recorrido propuesto, minimizando al mismo tiempo el plazo necesario para la realización de las distintas pruebas, y ello sin recurrir a dispositivo alguno de asistencia tecnológica.",
+          "goodExplanation": "¡Bien hecho, eres genial!",
+          "choices": [
+            {
+              "label": "Debe avanzar rápidamente en el juego y superar el máximo de pruebas sin utilizar herramientas de asistencia técnica.",
+              "explanation": "La formulación reúne tres consignas y «asistencia técnica» puede ser difícil de entender."
+            },
+            {
+              "label": "Debe superar las pruebas en el mejor tiempo posible, evitando el uso de medios de asistencia tecnológica.",
+              "explanation": "La frase es larga y las expresiones «mejor tiempo posible» y «asistencia tecnológica» pueden resultar poco claras."
+            },
+            {
+              "label": "Debe avanzar lo más lejos posible en el juego. Intente ir lo más rápido posible. En este juego, no use herramientas de ayuda técnica.",
+              "explanation": "D, la respuesta D."
+            }
+          ]
+        },
+        {
+          "text": "En cada nueva fase de progresión, se le someterá una problemática específica, que adoptará la forma de un enigma cuyas modalidades de resolución estarán intrínsecamente asociadas a una o varias situaciones de deficiencia funcional, sensorial o cognitiva.",
+          "goodExplanation": "¡Bien hecho, eres genial!",
+          "choices": [
+            {
+              "label": "En cada etapa, se le propondrá un nuevo enigma para enfrentarle a una o varias situaciones de discapacidad y poner a prueba su capacidad para resolverlo.",
+              "explanation": "La frase es larga, abstracta y contiene varias informaciones encadenadas."
+            },
+            {
+              "label": "En cada etapa, tendrá un enigma que resolver. Este enigma le hará descubrir una o varias dificultades relacionadas con la discapacidad.",
+              "explanation": "D, la respuesta D."
+            },
+            {
+              "label": "En cada nueva etapa, deberá resolver enigmas sobre las distintas deficiencias, en particular visuales, auditivas, motoras o cognitivas.",
+              "explanation": "La propuesta utiliza categorías técnicas y reúne mucha información en una sola frase."
+            }
+          ]
+        },
+        {
+          "text": "El acceso a las etapas subsiguientes quedará supeditado a la resolución previa de las dificultades encontradas, de conformidad con las modalidades interaccionales propias de cada una de las pruebas.",
+          "goodExplanation": "¡Bien hecho, eres genial!",
+          "choices": [
+            {
+              "label": "Debe superar cada prueba para avanzar. Cada prueba tiene sus propias reglas.",
+              "explanation": "D, la respuesta D."
+            },
+            {
+              "label": "El paso a las etapas siguientes requiere la validación de las pruebas anteriores, según las reglas de cada una.",
+              "explanation": "La frase emplea palabras administrativas como «requiere» y «validación»."
+            },
+            {
+              "label": "Para continuar el juego, es necesario resolver las dificultades y seguir las instrucciones específicas de cada prueba propuesta.",
+              "explanation": "La frase sigue siendo larga y contiene términos abstractos como «instrucciones específicas»."
+            }
+          ]
+        }
+      ]
+    },
+    "summary": {
+      "title": "Resultado de la simplificación",
+      "rule1": "Debe avanzar lo más lejos posible en el juego. Intente ir lo más rápido posible. En este juego, no use herramientas de ayuda técnica.",
+      "rule2": "En cada etapa, tendrá un enigma que resolver. Este enigma le hará descubrir una o varias dificultades relacionadas con la discapacidad.",
+      "rule3": "Debe superar cada prueba para avanzar. Cada prueba tiene sus propias reglas."
+    }
   }
 }

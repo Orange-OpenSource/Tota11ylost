@@ -1,0 +1,21 @@
+.falc-page {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .falc-page {
+    max-width: 70%;
+  }
+  .falc-rules-list {
+    max-width: 80%;
+  }
+}
+
+.falc-section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 7px;
+  margin-top: 8px;
+  background-color: var(--bs-color-surface-brand-primary);
+}

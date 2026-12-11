@@ -19,7 +19,6 @@ const pageRoutes = ref<Record<number, string>>({
     16: '/memorie',
     17: '/index',
     18: '/introduction',
-
   })
 
   const deficiency = ref<Record<string, number[]>>({

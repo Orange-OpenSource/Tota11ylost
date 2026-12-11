@@ -9,7 +9,7 @@ const gameStore = useGameStore()
     <LanguageSwitch />
     <div class="bg-always-black py-xsmall">
       <div class="m-medium d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-end gap-medium ms-3xlarge">
+        <div class="d-flex align-items-end gap-medium lg:ms-3xlarge">
           <img
             src="/game-assets/orange-logo.png"
             class="mx-xsmall"
