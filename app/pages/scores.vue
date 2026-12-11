@@ -193,8 +193,8 @@ onMounted(loadScores)
                 <p class=" my-medium fs-hs fw-bold" style="margin: 20px;">
                   {{ $t('scores.todayTitle') }}
                 </p>
-                <div class="scrollable-table-container" style="margin-left: 20px;margin-right: 20px;">
-                  <table class="table table-responsive">
+                <div class="scrollable-table-container table-responsive position-relative" style="margin-left: 20px;margin-right: 20px;">
+                  <table class="table">
                     <tbody>
                       <tr
                         v-for="(entry, index) in todayScores"
@@ -223,11 +223,11 @@ onMounted(loadScores)
 
               <!-- General -->
               <div class="border col-6  w-75 general">
-                <p class=" my-medium fs-hs fw-bold" style="margin: 20px;">
+                <p class=" my-large fs-hs fw-bold" style="margin: 20px;">
                   {{ $t('scores.generalTitle') }}
                 </p>
-                <div class="scrollable-table-container" style="margin-left: 20px;margin-right: 20px;">
-                  <table class="table table-responsive">
+                <div class="scrollable-table-container table-responsive position-relative" style="margin-left: 20px; margin-right: 20px;">
+                  <table class="table">
                     <tbody>
                       <tr
                         v-for="(entry, index) in generalScores"
