@@ -8,15 +8,15 @@ const gameStore = useGameStore()
     <!-- Language switcher at the top -->
     <LanguageSwitch />
     <div class="bg-always-black py-xsmall">
-      <div class="m-medium d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-end gap-medium lg:ms-3xlarge">
+      <div class="container-fluid my-medium d-flex justify-content-between align-items-center gap-medium">
+        <div class="d-flex align-items-center md:align-items-end gap-medium">
           <img
-            src="/game-assets/orange-logo.png"
-            class="mx-xsmall"
-            alt=""
+            src="/game-assets/orange-logo-responsive.svg"
+            class="header-logo"
+            alt="Orange"
             style="max-height: 60px;"
           >
-          <h1 class="fs-hm m-none text-always-white">
+          <h1 class="fs-hl m-none text-always-white">
             {{ $t('common.banner.title') }}
           </h1>
         </div>
@@ -40,3 +40,15 @@ const gameStore = useGameStore()
     </div>
   </header>
 </template>
+
+<style scoped lang="scss">
+.header-logo {
+  width: 40px;
+}
+
+@media (min-width: 736px) {
+  .header-logo {
+    width: 60px;
+  }
+}
+</style>
