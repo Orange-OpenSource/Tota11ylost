@@ -638,7 +638,7 @@
     "readyButton": "Start"
   },
   "falc": {
-    "tabTitle": "Easy Read - Tota11y Lost",
+    "tabTitle": "Introduction - Tota11y Lost",
     "pageTitle": "Cognitive disability",
     "rulesHeading": "Rules",
     "descriptionHeading": "Description",
@@ -682,7 +682,7 @@
             },
             {
               "label": "You must go as far as possible in the game. Try to go as fast as possible. In this game, do not use technical help tools.",
-              "explanation": "D, answer D."
+              "explanation": "This proposal adheres to several FALC principles: simple, easy-to-understand words; short sentences; and only one idea per sentence."
             }
           ]
         },
@@ -696,7 +696,7 @@
             },
             {
               "label": "At each stage, you will have a puzzle to solve. This puzzle will show you one or more difficulties linked to disability.",
-              "explanation": "D, answer D."
+              "explanation": "This proposal uses simple words rather than technical terms. The information is divided into two short sentences. Repeating the word « enigma » makes it easier to understand."
             },
             {
               "label": "At each new stage, you will have to solve puzzles about the different impairments, including visual, hearing, motor or cognitive ones.",
@@ -710,7 +710,7 @@
           "choices": [
             {
               "label": "You must pass each challenge to move on. Each challenge has its own rules.",
-              "explanation": "D, answer D."
+              "explanation": "This proposal uses simple, concrete verbs such as « succeed » and « move forward » The sentences are short. Repeating the word « challenge » avoids any ambiguity."
             },
             {
               "label": "Progression to the next stages requires the validation of the previous challenges, according to the rules of each one.",
