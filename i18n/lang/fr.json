@@ -640,7 +640,7 @@
     "readyButton": "Commencer"
   },
   "falc": {
-    "tabTitle": "FALC - Tota11y Lost",
+    "tabTitle": "Introduction - Tota11y Lost",
     "pageTitle": "Handicap cognitif",
     "rulesHeading": "Règles",
     "descriptionHeading": "Description",
@@ -684,7 +684,7 @@
             },
             {
               "label": "Vous devez avancer le plus loin possible dans le jeu. Essayez d'aller le plus vite possible. Pour ce jeu, n'utilisez pas d'outils d'aide technique.",
-              "explanation": "D , la réponse D."
+              "explanation": "Cette proposition respecte plusieurs principes du FALC. Des mots simples et faciles à comprendre. Des phrases courtes. Une seule idée par phrase."
             }
           ]
         },
@@ -698,7 +698,7 @@
             },
             {
               "label": "À chaque étape, vous aurez une énigme à résoudre. Cette énigme vous fera découvrir une ou plusieurs difficultés liées au handicap.",
-              "explanation": "D , la réponse D."
+              "explanation": "Cette proposition utilise des mots simples plutôt que des termes techniques. Les informations sont réparties en deux phrases courtes. La répétition du mot « énigme » facilite la compréhension."
             },
             {
               "label": "Vous devrez résoudre des énigmes sur les différentes déficiences, notamment visuelles, auditives, motrices ou cognitives, à chaque nouvelle étape.",
@@ -712,7 +712,7 @@
           "choices": [
             {
               "label": "Vous devez réussir chaque épreuve pour avancer. Chaque épreuve a ses propres règles.",
-              "explanation": "D , la réponse D."
+              "explanation": "Cette proposition utilise des verbes simples et concrets comme « réussir » et « avancer ». Les phrases sont courtes. La répétition du mot « épreuve » évite toute ambiguïté."
             },
             {
               "label": "Le passage aux étapes suivantes nécessite la validation des épreuves précédentes, selon les règles de chacune d'elles.",

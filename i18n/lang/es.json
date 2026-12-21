@@ -640,7 +640,7 @@
     "readyButton": "Empezar"
   },
   "falc": {
-    "tabTitle": "Lectura Fácil - Tota11y Lost",
+    "tabTitle": "Introducción - Tota11y Lost",
     "pageTitle": "Discapacidad cognitiva",
     "rulesHeading": "Reglas",
     "descriptionHeading": "Descripción",
@@ -684,7 +684,7 @@
             },
             {
               "label": "Debe avanzar lo más lejos posible en el juego. Intente ir lo más rápido posible. En este juego, no use herramientas de ayuda técnica.",
-              "explanation": "D, la respuesta D."
+              "explanation": "Esta propuesta respeta varios principios del FALC. Palabras sencillas y fáciles de entender. Frases cortas. Una sola idea por frase."
             }
           ]
         },
@@ -698,7 +698,7 @@
             },
             {
               "label": "En cada etapa, tendrá un enigma que resolver. Este enigma le hará descubrir una o varias dificultades relacionadas con la discapacidad.",
-              "explanation": "D, la respuesta D."
+              "explanation": "Esta propuesta utiliza palabras sencillas en lugar de términos técnicos. La información se distribuye en dos oraciones cortas. La repetición de la palabra « enigma » facilita la comprensión."
             },
             {
               "label": "En cada nueva etapa, deberá resolver enigmas sobre las distintas deficiencias, en particular visuales, auditivas, motoras o cognitivas.",
@@ -712,7 +712,7 @@
           "choices": [
             {
               "label": "Debe superar cada prueba para avanzar. Cada prueba tiene sus propias reglas.",
-              "explanation": "D, la respuesta D."
+              "explanation": "Esta propuesta utiliza verbos simples y concretos, como « tener éxito » y «avanzar». Las oraciones son cortas. La repetición de la palabra « prueba » evita cualquier ambigüedad."
             },
             {
               "label": "El paso a las etapas siguientes requiere la validación de las pruebas anteriores, según las reglas de cada una.",
