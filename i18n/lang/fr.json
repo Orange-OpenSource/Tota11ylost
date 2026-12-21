@@ -637,7 +637,9 @@
     ],
     "goodAnswer": "Bonne réponse",
     "readyTitle": "Êtes-vous prêt ?",
-    "readyButton": "Commencer"
+    "readyButton": "Commencer",
+    "incorrectAnswer": "Mauvaise réponse",
+    "nextQuestion": "Prochaine question"
   },
   "falc": {
     "tabTitle": "FALC - Tota11y Lost",
