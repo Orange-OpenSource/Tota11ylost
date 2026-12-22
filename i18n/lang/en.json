@@ -635,7 +635,9 @@
     ],
     "goodAnswer": "correct answer",
     "readyTitle": "Are you ready?",
-    "readyButton": "Start"
+    "readyButton": "Start",
+    "nextQuestion": "Next question",
+    "nextStep": "Go to the next challenge"
   },
   "falc": {
     "tabTitle": "Easy Read - Tota11y Lost",

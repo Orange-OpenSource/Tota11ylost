@@ -157,7 +157,7 @@ async function nextQuestion() {
         class="btn btn-strong align-self-start mb-large"
         @click="nextQuestion"
       >
-        {{ $t('contrast.nextQuestion') }}
+        {{ isLastQuestion ? $t('contrast.nextStep') : $t('contrast.nextQuestion') }}
       </button>
     </div>
   </main>

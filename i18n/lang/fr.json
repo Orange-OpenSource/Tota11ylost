@@ -594,9 +594,9 @@
     "victory": "Bravo ! Puzzle terminé !"
   },
   "contrast": {
-    "tabTitle": "Contraste - Tota11y Lost",
+    "tabTitle": "Contrast - Tota11y Lost",
     "content_description": "Page de description du contraste et de la simulation d'un contraste faible",
-    "pageTitle": "Contraste",
+    "pageTitle": "Contrast",
     "questionFinal": "Question Finale :Quel est le rapport minimum de contraste pour un texte normal ?",
     "explanationTitle": "Les indices pour la question final :",
     "question1": "Qui peut être concerné par un mauvais contraste ?",
@@ -639,7 +639,8 @@
     "readyTitle": "Êtes-vous prêt ?",
     "readyButton": "Commencer",
     "incorrectAnswer": "Mauvaise réponse",
-    "nextQuestion": "Prochaine question"
+    "nextQuestion": "Prochaine question",
+    "nextStep": "Passer à l'épreuve suivante"
   },
   "falc": {
     "tabTitle": "FALC - Tota11y Lost",
