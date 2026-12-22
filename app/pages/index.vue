@@ -74,12 +74,13 @@ function startAdventure() {
 
           <div class="select-input mb-medium component-max-width">
             <div class="select-input-container select-input-container-outlined adventure-type-select">
-              <label for="adventureTypeSelect">
+              <label for="adventureTypeSelect" style="color: black;">
                 {{ $t('welcome.adventureType') }}
               </label>
               <select
                 id="adventureTypeSelect"
-                style="font-weight: bold;"
+                style="font-weight: bold; "
+                disabled
                 class="select-input-field"
               >
                 <option value="escape-game" selected>
