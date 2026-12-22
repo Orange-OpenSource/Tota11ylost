@@ -13,7 +13,7 @@ const pageRoutes = ref<Record<number, string>>({
     10: '/form-satisfaction',
     11: '/cataract',
     12: '/puzzle-game',
-    13: '/zoom',
+    13: '/zoom-500',
     14: '/contrast',
     15: '/diplopie',
     16: '/memorie',
@@ -33,7 +33,7 @@ const pageRoutes = ref<Record<number, string>>({
 
   // Demo session: entering this code on the welcome page plays only these pages, in this order
   const DEMO_CODE = 'DEMO'
-  const demoPages = [12, 16, 14, 4, 6, 9, 2]
+  const demoPages = [12, 16, 13, 14, 4, 6, 9, 2]
 
   const pseudo = ref('')
   const version = ref<'15' | '30' | '60'>('60')

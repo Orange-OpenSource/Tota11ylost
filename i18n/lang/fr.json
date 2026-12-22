@@ -75,21 +75,21 @@
     "duration": "Durée de session",
     "15min": {
       "label": "15 min",
-      "title_15": "La version express de l'<span lang='en'>escape game</span> sur 4 pages"
+      "title_15": "La version express de Totally Lost sur 4 pages"
     },
     "30min": {
       "label": "30 min",
-      "title_30": "La version courte de l'<span lang='en'>escape game</span> sur 6 pages"
+      "title_30": "La version courte de Totally Lost sur 6 pages"
     },
     "60min": {
       "label": "60 min",
-      "title_60": "La version classique de l'<span lang='en'>escape game</span> sur 10 pages"
+      "title_60": "La version classique de Totally Lost sur 10 pages"
     },
     "aventure": "Votre aventure",
     "profile": "Votre profil",
-    "placeholder_enterPseudo": "Surnom (obligatoire)",
-    "oninvalid_errorMessageEmptyPseudo": "this.setCustomValidity(\"Merci d'entrer un pseudo\")",
-    "pseudo_alert": "Ce surnom sera publiquement affiché sur le tableau des scores.",
+    "placeholder_enterNickname": "Surnom (obligatoire)",
+    "oninvalid_errorMessageEmptyNickname": "Veuillez saisir un surnom pour continuer.",
+    "nickname_alert": "Ce surnom doit contenir au moins 3 caractères et sera publiquement affiché sur le tableau des scores.",
     "deficiencyInfo": "Veuillez indiquer si vous avez une ou plusieurs déficiences afin que nous puissions adapter votre expérience :",
     "sessionCodeDurationInfo": "Si un code vous a été transmis par votre formateur, la durée de votre session sera automatiquement ajustée.",
     "accessibility": "L'accessibilité numérique en action",
@@ -98,8 +98,8 @@
     "sessionCodePlaceholder": "Ex : FORMA60",
     "sessionCodeHelper": "Exemple : FORMA60",
     "buttonStartAdventure": "Démarrer l'aventure",
-    "errorPseudoTooShort": "Le pseudo doit contenir au moins 3 caractères.",
-    "errorPseudoProfanity": "Ce pseudo contient des termes inappropriés. Veuillez en choisir un autre."
+    "errorNicknameTooShort": "Le surnom doit contenir au moins 3 caractères.",
+    "errorNicknameProfanity": "Ce surnom contient des termes inappropriés. Veuillez en choisir un autre."
   },
   "intro": {
     "tabTitle": "Introduction - Tota11y Lost",

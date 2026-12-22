@@ -67,39 +67,39 @@
   },
   "welcome": {
     "tabTitle": "Home - Tota11y Lost",
-    "content_description": "Homepage of Tota11y Lost",
-    "intro": "Experience in a playful way the challenges faced by people with digital disabilities.",
-    "rules": "Before starting, choose your adventure and your nickname",
-    "adventureType": "Type of adventure",
+    "content_description": "Tota11y Lost home page",
+    "intro": "A fun and immersive experience",
+    "rules": "Get a feel for the everyday challenges faced by people with digital disabilities. An adventure to better understand and take action for inclusion.",
+    "adventureType": "Adventure type",
     "escapeGame": "Escape game",
-    "duration": "Session duration",
+    "duration": "Session length",
     "15min": {
       "label": "15 min",
-      "title_15": "The express version of the escape game on four pages"
+      "title_15": "The express version of the Totally Lost, over 4 pages"
     },
     "30min": {
       "label": "30 min",
-      "title_30": "The short version of the escape game on six pages"
+      "title_30": "The short version of the Totally Lost, over 6 pages"
     },
     "60min": {
       "label": "60 min",
-      "title_60": "The classic version of the escape game on ten pages"
+      "title_60": "The classic version of the Totally Lost, over 10 pages"
     },
     "aventure": "Your adventure",
     "profile": "Your profile",
-    "placeholder_enterPseudo": "Enter your nickname",
-    "pseudo_alert": "This nickname will be publicly displayed on the scoreboard.",
-    "deficiencyInfo": "Please indicate whether you have one or more disabilities so that we can adapt your experience:",
-    "sessionCodeDurationInfo": "If your trainer has given you a code, your session duration will be adjusted automatically.",
-    "oninvalid_errorMessageEmptyPseudo": "this.setCustomValidity(\"Please enter a nickname\")",
+    "placeholder_enterNickname": "Nickname (required)",
+    "oninvalid_errorMessageEmptyNickname": "Please enter a nickname to continue.",
+    "nickname_alert": "This nickname must be at least 3 characters long and will be shown publicly on the leaderboard.",
+    "deficiencyInfo": "Please tell us if you have one or more disabilities so we can adapt your experience:",
+    "sessionCodeDurationInfo": "If your trainer gave you a code, your session length will be set automatically.",
     "accessibility": "Digital accessibility in action",
     "sessionCode": "Session code (optional)",
-    "sessionCodeHint": "Enter the code provided by the instructor. The session duration is automatically set based on this code.",
+    "sessionCodeHint": "Enter the code given by the facilitator. The session length will be set automatically from this code.",
     "sessionCodePlaceholder": "E.g.: FORMA60",
     "sessionCodeHelper": "Example: FORMA60",
     "buttonStartAdventure": "Start the adventure",
-    "errorPseudoTooShort": "Nickname must be at least 3 characters.",
-    "errorPseudoProfanity": "This nickname contains inappropriate terms. Please choose another one."
+    "errorNicknameTooShort": "The nickname must be at least 3 characters long.",
+    "errorNicknameProfanity": "This nickname contains inappropriate words. Please choose another one."
   },
   "intro": {
     "tabTitle": "Introduction - Tota11y Lost",
