@@ -66,40 +66,40 @@
     }
   },
   "welcome": {
-    "tabTitle": "Inicio - Tota11y lost",
-    "content_description": "Página de inicio de Tota11y lost",
-    "intro": "Prueba de manera lúdica los desafíos que enfrentan las personas en situación de discapacidad digital.",
-    "rules": "Antes de comenzar, elige tu aventura y tu apodo",
+    "tabTitle": "Inicio - Tota11y Lost",
+    "content_description": "Página de inicio de Tota11y Lost",
+    "intro": "Una experiencia lúdica e inmersiva",
+    "rules": "Comprenda los retos cotidianos a los que se enfrentan las personas con discapacidad en el entorno digital. Una aventura para entender mejor y actuar a favor de la inclusión.",
     "adventureType": "Tipo de aventura",
-    "escapeGame": "Juego de escape",
+    "escapeGame": "Escape game",
     "duration": "Duración de la sesión",
     "15min": {
       "label": "15 min",
-      "title_15": "La versión express del juego de escape en cuatro páginas"
+      "title_15": "La versión exprés del Totally Lost en 4 páginas"
     },
     "30min": {
       "label": "30 min",
-      "title_30": "La versión corta del juego de escape en seis páginas"
+      "title_30": "La versión corta del Totally Lost en 6 páginas"
     },
     "60min": {
       "label": "60 min",
-      "title_60": "La versión clásica del juego de escape en diez páginas"
+      "title_60": "La versión clásica del Totally Lost en 10 páginas"
     },
-    "aventure": "Tu aventura",
-    "profile": "Tu perfil",
-    "placeholder_enterPseudo": "Indique tu apodo",
-    "pseudo_alert": "Este apodo se mostrará públicamente en la tabla de puntuaciones.",
+    "aventure": "Su aventura",
+    "profile": "Su perfil",
+    "placeholder_enterNickname": "Apodo (obligatorio)",
+    "oninvalid_errorMessageEmptyNickname": "Introduzca un apodo para continuar.",
+    "nickname_alert": "Este apodo debe tener al menos 3 caracteres y se mostrará públicamente en la tabla de clasificación.",
     "deficiencyInfo": "Indique si tiene una o varias discapacidades para que podamos adaptar su experiencia:",
-    "sessionCodeDurationInfo": "Si su formador le ha proporcionado un código, la duración de su sesión se ajustará automáticamente.",
-    "oninvalid_errorMessageEmptyPseudo": "this.setCustomValidity(\"Por favor, indica un apodo\")",
+    "sessionCodeDurationInfo": "Si su formador le ha facilitado un código, la duración de su sesión se ajustará automáticamente.",
     "accessibility": "La accesibilidad digital en acción",
     "sessionCode": "Código de sesión (opcional)",
-    "sessionCodeHint": "Introduce el código proporcionado por el facilitador. La duración de la sesión se establece automáticamente a partir de este código.",
+    "sessionCodeHint": "Introduzca el código facilitado por el dinamizador. La duración de la sesión se definirá automáticamente a partir de este código.",
     "sessionCodePlaceholder": "Ej.: FORMA60",
     "sessionCodeHelper": "Ejemplo: FORMA60",
-    "buttonStartAdventure": "Iniciar la aventura",
-    "errorPseudoTooShort": "El apodo debe tener al menos 3 caracteres.",
-    "errorPseudoProfanity": "Este apodo contiene términos inapropiados. Por favor, elige otro."
+    "buttonStartAdventure": "Empezar la aventura",
+    "errorNicknameTooShort": "El apodo debe tener al menos 3 caracteres.",
+    "errorNicknameProfanity": "Este apodo contiene términos inapropriados. Elija otro."
   },
   "intro": {
     "tabTitle": "Introducción - Tota11y Lost",

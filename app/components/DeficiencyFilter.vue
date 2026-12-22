@@ -31,7 +31,7 @@ const handleDeficiencyChange = (deficiency: string, event: Event) => {
     <p id="filtersHeader" class="mb-3xsmall fs-cm">
       {{ $t('filter.title') }}
     </p>
-    <ul class="chips-container">
+    <ul class="chips-container flex-wrap row-gap-xsmall md:flex-nowrap">
       <li v-for="def in deficiencies" :key="def.id" class="chip chip-filter">
         <input
           :id="def.id"
@@ -39,10 +39,9 @@ const handleDeficiencyChange = (deficiency: string, event: Event) => {
           :name="def.id"
           :value="def.id"
           :checked="!gameStore.categoriesRestantes.includes(def.id)"
-          :aria-label="$t(def.labelKey)"
           @change="(e) => handleDeficiencyChange(def.id, e)"
         >
-        <label class="chip-interactive" :for="def.id">{{ $t(def.labelKey) }}<img :src="`/icons/${def.id}.svg`" :alt="$t(def.labelKey)" class="icon"></label>
+        <label class="chip-interactive" :for="def.id">{{ $t(def.labelKey) }}<img :src="`/icons/${def.id}.svg`" alt="" class="icon"></label>
       </li>
     </ul>
   </div>

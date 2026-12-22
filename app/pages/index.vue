@@ -12,7 +12,7 @@ const router = useRouter()
 const { validatePseudo, getPseudoErrorMessage, PSEUDO_MAX_LENGTH } = usePseudoValidation()
 gameStore.resetAll()
 const pseudo = ref('')
-const pseudoErrorCode = ref<'tooShort' | 'profanity' | null>(null)
+const pseudoErrorCode = ref<'tooShort' | 'profanity' | 'empty' | null>(null)
 const sessionCode = ref('')
 
 function onSessionCodeInput() {
@@ -45,8 +45,8 @@ function startAdventure() {
 </script>
 
 <template>
-  <div class="d-flex flex-column min-vh-100 position-relative">
-    <div class=" bg-tertiary d-none md:d-flex justify-content-end  position-absolute" style="width: 100%; z-index: -1;">
+  <div class="d-flex flex-column position-relative">
+    <div class="bg-tertiary d-none md:d-flex justify-content-end position-absolute w-100 z-n1">
       <!-- Capped to the right third of the viewport so it never slides under the col-8 form -->
       <img
         src="/game-assets/rocket_boy.svg"
@@ -55,44 +55,43 @@ function startAdventure() {
         style="width: 32rem; max-width: 33vw; height: auto;"
       >
     </div>
-    <main class="d-flex flex-row m-medium ms-large flex-grow-1 ">
+    <main class=" row m-medium flex-grow-1">
       <div class="col-12 md:col-8">
-        <form class="px-xlarge pt-xlarge mt-2xlarge mx-xlarge bg-primary" @submit.prevent="startAdventure">
-          <h2 style="font-size: 22px; margin-left: -10px;" class="text-brand-primary p-small mb-3xsmall ">
+        <form class=" md:px-xlarge md:pt-xlarge md:mt-2xlarge md:mx-xlarge bg-primary" @submit.prevent="startAdventure">
+          <h2 class="fs-hs text-brand-primary mb-3xsmall">
             {{ $t('welcome.accessibility') }}
           </h2>
-          <h2 class="mb-large">
+          <h3 class="fs-hl mb-large">
             {{ $t('welcome.intro') }}
-          </h2>
-          <p class="col-9 mb-2xlarge">
+          </h3>
+          <p class="md:w-75 mb-2xlarge">
             {{ $t('welcome.rules') }}
           </p>
 
-          <h4 id="aventureLabel" class="mt-small">
+          <h4 id="aventureLabel" class="section-title mt-small">
             {{ $t('welcome.aventure') }}
           </h4>
-          <hr style="border: 3px solid #f15E00; width: 3%; margin-top: -13px;">
 
           <div class="select-input mb-medium component-max-width">
-            <div class="select-input-container adventure-type-select">
-              <label class="form-label text-muted" style="color: black; " for="exampleDisabledSelect">
+            <div class="select-input-container select-input-container-outlined adventure-type-select">
+              <label for="adventureTypeSelect" style="color: black;">
                 {{ $t('welcome.adventureType') }}
               </label>
               <select
-                id="exampleDisabledSelect"
-                style="background-color: white; border: 2px solid #d3d3d3; color: black; font-weight: bold; width: 100%;"
+                id="adventureTypeSelect"
+                style="font-weight: bold; "
                 disabled
                 class="select-input-field"
               >
-                <option value="" selected>
+                <option value="escape-game" selected>
                   {{ $t('welcome.escapeGame') }}
                 </option>
               </select>
             </div>
           </div>
 
-          <div class="alert alert-message alert-info mb-xlarge mt-xlarge w-75">
-            <div class="alert-icon" />
+          <div class="alert alert-message alert-info mb-xlarge mt-xlarge md:w-75">
+            <div class="alert-icon" aria-hidden="true" />
             <div class="alert-container">
               <div class="alert-text-container">
                 <p id="sessionCodeInfo" class="alert-label">
@@ -121,12 +120,12 @@ function startAdventure() {
               {{ $t('welcome.sessionCodeHelper') }}
             </p>
           </div>
-
+          <!-- Legende pour regrouper tous les radio bouttons sous durée de la session -->
           <fieldset class="control-items-list mt-xlarge">
-            <p class="fs-cm">
+            <legend class="fs-cm">
               {{ $t('welcome.duration') }}
-            </p>
-            <div class="d-flex flex-row m-large mt-3xsmall gap-large">
+            </legend>
+            <div class="d-flex flex-column md:flex-row mb-large md:me-large mt-3xsmall gap-large">
               <div class="radio-button-item">
                 <div class="control-item-assets-container">
                   <input
@@ -134,14 +133,13 @@ function startAdventure() {
                     class="control-item-indicator"
                     type="radio"
                     name="gameDuration"
-                    :title="$t('welcome.15min.title_15')"
                     :checked="gameStore.version === '15'"
                     :disabled="!!sessionCode"
                     @change="gameStore.setVersion('15')"
                   >
                 </div>
                 <div class="control-item-text-container">
-                  <label class="control-item-label" for="15min">{{ $t('welcome.15min.label') }}</label>
+                  <label class="control-item-label" :title="$t('welcome.15min.title_15')" for="15min">{{ $t('welcome.15min.label') }}</label>
                 </div>
               </div>
               <div class="radio-button-item ">
@@ -151,14 +149,13 @@ function startAdventure() {
                     class="control-item-indicator"
                     type="radio"
                     name="gameDuration"
-                    :title="$t('welcome.30min.title_30')"
                     :checked="gameStore.version === '30'"
                     :disabled="!!sessionCode"
                     @change="gameStore.setVersion('30')"
                   >
                 </div>
                 <div class="control-item-text-container">
-                  <label class="control-item-label" for="30min">{{ $t('welcome.30min.label') }}</label>
+                  <label class="control-item-label" :title="$t('welcome.30min.title_30')" for="30min">{{ $t('welcome.30min.label') }}</label>
                 </div>
               </div>
               <div class="radio-button-item ">
@@ -168,27 +165,25 @@ function startAdventure() {
                     class="control-item-indicator"
                     type="radio"
                     name="gameDuration"
-                    :title="$t('welcome.60min.title_60')"
                     :checked="gameStore.version === '60'"
                     :disabled="!!sessionCode"
                     @change="gameStore.setVersion('60')"
                   >
                 </div>
                 <div class="control-item-text-container">
-                  <label class="control-item-label" for="60min">{{ $t('welcome.60min.label') }}</label>
+                  <label class="control-item-label" :title="$t('welcome.60min.title_60')" for="60min">{{ $t('welcome.60min.label') }}</label>
                 </div>
               </div>
             </div>
           </fieldset>
 
-          <h4 id="profileLabel" class="mt-small">
+          <h4 id="profileLabel" class="section-title mt-small">
             {{ $t('welcome.profile') }}
           </h4>
-          <hr style="border: 3px solid #f15E00; width: 3%; margin-top: -13px;">
 
           <div class="text-input component-max-width mt-xlarge">
             <div class="text-input-container">
-              <label for="pseudoInput">{{ $t('welcome.placeholder_enterPseudo') }}</label>
+              <label for="pseudoInput">{{ $t('welcome.placeholder_enterNickname') }}</label>
               <input
                 id="pseudoInput"
                 v-model="pseudo"
@@ -198,38 +193,38 @@ function startAdventure() {
                 :maxlength="PSEUDO_MAX_LENGTH"
                 placeholder=" "
                 aria-required="true"
+                :aria-invalid="pseudoErrorCode ? 'true' : undefined"
                 :aria-describedby="pseudoErrorCode ? 'pseudoErrorContainer pseudoHelpBlock' : 'pseudoHelpBlock'"
                 @input="pseudoErrorCode = null"
               >
             </div>
             <p id="pseudoHelpBlock" class="helper-text">
-              {{ $t('welcome.pseudo_alert') }}
+              {{ $t('welcome.nickname_alert') }}
             </p>
           </div>
-          <div
-            v-if="pseudoErrorCode"
-            id="pseudoErrorContainer"
-            class="alert alert-message alert-negative mt-3"
-            role="alert"
-          >
-            <span class="alert-icon" aria-hidden="true">
-              <p class="visually-hidden">Error</p>
-            </span>
-            <div class="alert-container">
-              <div class="alert-text-container">
-                <p class="alert-label">
-                  {{ $t(getPseudoErrorMessage(pseudoErrorCode)) }}
-                </p>
+          <div role="alert">
+            <div
+              v-if="pseudoErrorCode"
+              id="pseudoErrorContainer"
+              class="alert alert-message alert-negative mt-small"
+            >
+              <span class="alert-icon" aria-hidden="true" />
+              <div class="alert-container">
+                <div class="alert-text-container">
+                  <p class="alert-label">
+                    {{ $t(getPseudoErrorMessage(pseudoErrorCode)) }}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <p class="mt-xlarge mb-large   w-75">
+          <p class="mt-xlarge mb-large md:w-75">
             {{ $t('welcome.deficiencyInfo') }}
           </p>
           <DeficiencyFilter />
 
-          <button type="submit" class="btn btn-strong fs-hs p-small  my-2xlarge">
+          <button type="submit" class="btn btn-strong fs-hs my-2xlarge">
             {{ $t('welcome.buttonStartAdventure') }}
           </button>
         </form>
@@ -245,7 +240,14 @@ function startAdventure() {
   background-color: white !important;
   -webkit-text-fill-color: black !important;
 }
-
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 7px;
+  margin-top: 8px;
+  background-color: var(--bs-color-surface-brand-primary);
+}
 /*
  * Fix for OUDS @ouds/web-common 1.3.0 select-input bug: the "floated" label
  * position (small text, moved to the top) is only applied via the selector

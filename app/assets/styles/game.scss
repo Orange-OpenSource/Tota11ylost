@@ -29,20 +29,6 @@ main {
   --bs-font-max-width-label-xlarge: none;
 }
 
-// OUDS removed form-check padding-start — restore Bootstrap default
-.radio-button-item {
-  padding-left: 1.75rem;
-  margin-left: -1.75rem;
-}
-
-// OUDS applies the keyboard focus ring to the whole .radio-button-item container
-// (circle + label), which looks oversized and overlaps neighboring items.
-// Restrict the focus ring to the circle indicator itself instead.
-.radio-button-item:has(:focus-visible) {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
 // OUDS overrides the indicator color to a muted "focus" tone on :focus-visible,
 // which dims the checked (orange) dot/border. Keep it orange when checked.
 .control-item-indicator:checked:focus-visible {

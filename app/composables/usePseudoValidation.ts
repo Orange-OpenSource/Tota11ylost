@@ -295,12 +295,14 @@ const PROFANITY_WORDS = [
   'mamón', 'mamon', 'mam0n',
 ]
 
-type PseudoError = 'tooShort' | 'profanity' | null
+type PseudoError = 'tooShort' | 'profanity' | 'empty' | null
 
 export const usePseudoValidation = () => {
   const validatePseudo = (pseudo: string): PseudoError => {
     const trimmed = pseudo.trim()
-
+    if (trimmed == '') {
+      return 'empty'
+    }
     if (trimmed.length < PSEUDO_MIN_LENGTH) {
       return 'tooShort'
     }
@@ -338,9 +340,11 @@ export const usePseudoValidation = () => {
   const getPseudoErrorMessage = (errorCode: PseudoError): string => {
     switch (errorCode) {
       case 'tooShort':
-        return 'welcome.errorPseudoTooShort'
+        return 'welcome.errorNicknameTooShort'
       case 'profanity':
-        return 'welcome.errorPseudoProfanity'
+        return 'welcome.errorNicknameProfanity'
+      case 'empty' :
+        return 'welcome.oninvalid_errorMessageEmptyNickname'
       default:
         return ''
     }

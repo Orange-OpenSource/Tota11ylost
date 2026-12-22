@@ -1,7 +1,7 @@
-<!-- Tota11y Lost - Footer -->
+navbar-nav<!-- Tota11y Lost - Footer -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later / Copyright (c) Orange SA -->
 <template>
-  <footer class="footer bg-always-black navbar-dark mt-auto">
+  <footer class="footer bg-always-black mt-auto" data-bs-theme="dark">
     <h2 class="visually-hidden">
       {{ $t('common.footer.sitemapAndInformation') }}
     </h2>
