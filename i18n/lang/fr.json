@@ -640,7 +640,9 @@
     "readyButton": "Commencer",
     "incorrectAnswer": "Mauvaise réponse",
     "nextQuestion": "Prochaine question",
-    "nextStep": "Passer à l'épreuve suivante"
+    "nextStep": "Passer à l'épreuve suivante",
+    "alertError": "Erreur :",
+    "alertSuccess": "Succès :"
   },
   "falc": {
     "tabTitle": "Introduction - Tota11y Lost",

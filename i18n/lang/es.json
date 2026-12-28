@@ -639,7 +639,9 @@
     "readyTitle": "¿Está listo?",
     "readyButton": "Empezar",
     "nextQuestion": "Siguiente pregunta",
-    "nextStep": "Pasar a la siguiente prueba"
+    "nextStep": "Pasar a la siguiente prueba",
+    "alertError": "Error:",
+    "alertSuccess": "Éxito:"
   },
   "falc": {
     "tabTitle": "Introducción - Tota11y Lost",

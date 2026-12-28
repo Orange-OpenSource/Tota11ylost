@@ -637,7 +637,9 @@
     "readyTitle": "Are you ready?",
     "readyButton": "Start",
     "nextQuestion": "Next question",
-    "nextStep": "Go to the next challenge"
+    "nextStep": "Go to the next challenge",
+    "alertError": "Error:",
+    "alertSuccess": "Success:"
   },
   "falc": {
     "tabTitle": "Introduction - Tota11y Lost",

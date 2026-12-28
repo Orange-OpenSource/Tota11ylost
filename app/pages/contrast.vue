@@ -2,6 +2,8 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <!-- Copyright (c) Orange SA -->
 <script setup lang="ts">
+definePageMeta({ title: 'contrast.tabTitle' })
+
 const { t } = useI18n()
 const { goToNextPage } = useNextPage()
 
@@ -77,18 +79,18 @@ async function nextQuestion() {
   <main class="fs-hm mw-none px-large">
     <GameHeader :page-title="$t('contrast.pageTitle')" />
     <div class="mx-large">
-      <h2>{{ $t('contrast.descriptionHeading') }}</h2>
+      <h3>{{ $t('contrast.descriptionHeading') }}</h3>
       <p class="fs-hm">
         {{ $t('contrast.descriptionText1') }}
       </p>
       <p class="fs-hm">
         {{ $t('contrast.descriptionText2') }}
       </p>
-      <h2>{{ $t('contrast.userTypeHeading') }}</h2>
+      <h3>{{ $t('contrast.userTypeHeading') }}</h3>
       <p class="fs-hm">
         {{ $t('contrast.userTypeText') }}
       </p>
-      <h2>{{ $t('contrast.rulesHeading') }}</h2>
+      <h3>{{ $t('contrast.rulesHeading') }}</h3>
       <ul>
         <li>{{ $t('contrast.rule1') }}</li>
         <li>{{ $t('contrast.rule2') }}</li>
@@ -108,7 +110,7 @@ async function nextQuestion() {
       >
         {{ currentQuestion?.text }}
       </h3>
-      <div ref="answersGrid" class="w-100 row row-cols-1 md:row-cols-3">
+      <div ref="answersGrid" class="w-100 row row-cols-1 md:row-cols-3 gy-medium">
         <div v-for="btn in buttonDefs" :key="btn.id" class="col">
           <button
             type="button"
@@ -123,7 +125,9 @@ async function nextQuestion() {
       </div>
       <div role="alert">
         <div v-if="isCorrect === false" class="alert alert-message alert-negative">
-          <span class="alert-icon" aria-hidden="true" />
+          <span class="alert-icon">
+            <span class="visually-hidden">{{ t('contrast.alertError') }}</span>
+          </span>
           <div class="alert-container">
             <div class="alert-text-container">
               <p class="alert-label fw-bold">
@@ -138,7 +142,9 @@ async function nextQuestion() {
       </div>
       <div role="status">
         <div v-if="isCorrect === true" class="alert alert-message alert-positive">
-          <span class="alert-icon" aria-hidden="true" />
+          <span class="alert-icon">
+            <span class="visually-hidden">{{ t('contrast.alertSuccess') }}</span>
+          </span>
           <div class="alert-container">
             <div class="alert-text-container">
               <p class="alert-label fw-bold">
