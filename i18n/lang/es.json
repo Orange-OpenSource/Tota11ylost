@@ -34,7 +34,7 @@
     },
     "sessionCodeBadge": {
       "label": "Código de sesión: {code}",
-      "aria-label_sessionCode": "Código de sesión actual: {code}"
+      "iconLabel": "Código de sesión actual: "
     },
     "time": {
       "hour": {

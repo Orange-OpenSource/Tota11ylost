@@ -34,7 +34,7 @@
     },
     "sessionCodeBadge": {
       "label": "Code de session : {code}",
-      "aria-label_sessionCode": "Code de session en cours : {code}"
+      "iconLabel": "Code de session en cours : "
     },
     "time": {
       "hour": {
