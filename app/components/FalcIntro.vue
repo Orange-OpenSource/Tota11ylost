@@ -8,14 +8,10 @@ const emit = defineEmits<{ start: [] }>()
 <template>
   <div class="d-flex flex-column gap-4xlarge">
     <section class="d-flex flex-column gap-xlarge mx-large">
-      <h3 class="falc-section-title fs-hl m-none">
-        {{ $t('falc.intro.introductionHeading') }}
-      </h3>
-
       <div class="d-flex flex-column gap-medium">
-        <h4 class="m-none">
+        <h3 class="m-none">
           {{ $t('falc.descriptionHeading') }}
-        </h4>
+        </h3>
         <p class="fs-bl m-none">
           {{ $t('falc.intro.descriptionText1') }}
         </p>
@@ -25,9 +21,9 @@ const emit = defineEmits<{ start: [] }>()
       </div>
 
       <div class="d-flex flex-column gap-medium">
-        <h4 class="m-none">
+        <h3 class="m-none">
           {{ $t('falc.rulesHeading') }}
-        </h4>
+        </h3>
         <ul class="d-flex flex-column gap-medium m-none falc-rules-list">
           <li class="fs-bl">
             {{ $t('falc.intro.rule1') }}

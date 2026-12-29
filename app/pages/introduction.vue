@@ -18,7 +18,7 @@ async function changePageState(state: PageState) {
 
 <template>
   <main class="fs-hm px-none py-large lg:p-2xlarge mx-auto falc-page d-flex flex-column gap-small">
-    <GameHeader :page-title="$t('falc.pageTitle')" />
+    <GameHeader :page-title="$t('falc.intro.introductionHeading')" />
     <FalcIntro v-if="pageState === 'introduction'" @start="changePageState('quiz')" />
     <FalcQuiz v-else-if="pageState === 'quiz'" @finished="changePageState('summary')" />
     <FalcSummary v-else @next="goToNextPage" />
