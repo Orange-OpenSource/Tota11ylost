@@ -296,8 +296,9 @@
     ],
     "validateButton": "Validate",
     "errorHiddenText": "Error",
-    "errorMessage": "The information provided is not correct, a little memory!",
-    "requiredFieldError": "This field is required"
+    "fieldName": "Question {n}",
+    "requiredFieldError": "The {field} field is required",
+    "errorMessage": "The answer to {field} is not correct, try to remember!"
   },
   "physical": {
     "tabTitle": "Motor impairment - Tota11y Lost",

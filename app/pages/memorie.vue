@@ -60,7 +60,7 @@ function validate() {
   ACTIVE_FIELD_INDICES.forEach((i) => {
     if (answers.value[i]!.trim() === '') {
       hasEmptyField = true
-      requiredErrors[i] = t('memorie.requiredFieldError')
+      requiredErrors[i] = requiredError(i)
     }
     else {
       requiredErrors[i] = ''
@@ -80,7 +80,7 @@ function validate() {
     const correct = answers.value[i]!.trim().toLowerCase() === t(`memorie.listOfResponses.${i}`)
     if (!correct) {
       hasWrongField = true
-      wrongErrors[i] = t('memorie.errorMessage')
+      wrongErrors[i] = wrongError(i)
     }
     else {
       wrongErrors[i] = ''
@@ -96,11 +96,21 @@ function validate() {
 // Clears the "required field" error as soon as the user starts typing.
 // A "wrong answer" error is left in place until the next validation attempt.
 function onFieldInput(index: number) {
-  if (fieldErrors.value[index] === t('memorie.requiredFieldError')) {
+  if (fieldErrors.value[index] === requiredError(index)) {
     fieldErrors.value[index] = ''
   }
 }
+function fieldName(index: number) {
+  return t('memorie.fieldName', { n: ACTIVE_FIELD_INDICES.indexOf(index) + 1 })
+}
 
+function requiredError(index: number) {
+  return t('memorie.requiredFieldError', { field: fieldName(index) })
+}
+
+function wrongError(index: number) {
+  return t('memorie.errorMessage', { field: fieldName(index) })
+}
 onUnmounted(() => {
   if (hideTimeout) {
     clearTimeout(hideTimeout)
@@ -114,21 +124,21 @@ onUnmounted(() => {
 
     <main>
       <div class="fs-hm mx-large">
-        <h2 class="my-small">
+        <h3 class="my-small">
           {{ $t('memorie.descriptionHeading') }}
-        </h2>
+        </h3>
         <p class="fs-hm">
           {{ $t('memorie.descriptionText1') }}
         </p>
-        <h2 class="my-small">
+        <h3 class="my-small">
           {{ $t('memorie.userTypeHeading') }}
-        </h2>
+        </h3>
         <p class="fs-hm">
           {{ $t('memorie.userTypeText') }}
         </p>
-        <h2 class="my-small">
+        <h3 class="my-small">
           {{ $t('memorie.rulesHeading') }}
-        </h2>
+        </h3>
         <ul>
           <li class="fs-hm">
             {{ $t('memorie.rule1') }}
@@ -140,13 +150,12 @@ onUnmounted(() => {
             {{ $t('memorie.rule3') }}
           </li>
         </ul>
-        <h2 class="my-small">
+        <h3 class="my-small">
           {{ $t('memorie.textHeading') }}
-        </h2>
+        </h3>
         <button
           ref="textSectionRef"
           class="btn fs-hs p-small btn-brand my-small"
-          tabindex="-1"
           :disabled="showTextButtonUsed"
           @click="onShowTextClick"
         >
@@ -155,14 +164,14 @@ onUnmounted(() => {
         <p v-if="textVisible" class="fs-hm">
           {{ $t('memorie.storyText') }}
         </p>
-        <h2 class="my-small">
+        <h3 class="my-small">
           {{ $t('memorie.formHeading') }}
-        </h2>
+        </h3>
         <p class="fs-hm">
           {{ $t('memorie.allFieldsRequired') }}
         </p>
 
-        <form @submit.prevent="validate">
+        <form novalidate @submit.prevent="validate">
           <div class="mb-medium">
             <label v-if="textVisible" for="q1" class="form-label fw-bold fs-hs">{{ $t('memorie.question1') }}</label>
             <input
@@ -170,7 +179,8 @@ onUnmounted(() => {
               v-model="answers[0]"
               type="text"
               class="form-control"
-              :aria-label="$t('memorie.question1')"
+              required
+              :aria-invalid="fieldErrors[0] ? 'true' : undefined"
               :aria-describedby="fieldErrors[0] ? 'q1-error' : undefined"
               @input="onFieldInput(0)"
             >
@@ -193,7 +203,8 @@ onUnmounted(() => {
               v-model="answers[2]"
               type="text"
               class="form-control"
-              :aria-label="$t('memorie.question3')"
+              required
+              :aria-invalid="fieldErrors[2] ? 'true' : undefined"
               :aria-describedby="fieldErrors[2] ? 'q3-error' : undefined"
               @input="onFieldInput(2)"
             >
@@ -216,7 +227,8 @@ onUnmounted(() => {
               v-model="answers[4]"
               type="text"
               class="form-control"
-              :aria-label="$t('memorie.question5')"
+              required
+              :aria-invalid="fieldErrors[4] ? 'true' : undefined"
               :aria-describedby="fieldErrors[4] ? 'q5-error' : undefined"
               @input="onFieldInput(4)"
             >
@@ -239,7 +251,8 @@ onUnmounted(() => {
               v-model="answers[6]"
               type="text"
               class="form-control"
-              :aria-label="$t('memorie.question7')"
+              required
+              :aria-invalid="fieldErrors[6] ? 'true' : undefined"
               :aria-describedby="fieldErrors[6] ? 'q7-error' : undefined"
               @input="onFieldInput(6)"
             >
@@ -261,7 +274,8 @@ onUnmounted(() => {
               v-model="answers[7]"
               type="text"
               class="form-control"
-              :aria-label="$t('memorie.question8')"
+              required
+              :aria-invalid="fieldErrors[7] ? 'true' : undefined"
               :aria-describedby="fieldErrors[7] ? 'q8-error' : undefined"
               @input="onFieldInput(7)"
             >
@@ -292,6 +306,3 @@ onUnmounted(() => {
     </main>
   </div>
 </template>
-
-<style scoped>
-</style>

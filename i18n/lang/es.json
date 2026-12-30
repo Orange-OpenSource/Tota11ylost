@@ -297,8 +297,9 @@
     ],
     "validateButton": "Validar",
     "errorHiddenText": "Error",
-    "errorMessage": "La información indicada no es correcta, ¡un poco de memoria!",
-    "requiredFieldError": "Este campo es obligatorio"
+    "fieldName": "Pregunta {n}",
+    "requiredFieldError": "El campo {field} es obligatorio",
+    "errorMessage": "La respuesta a la {field} no es correcta, ¡un poco de memoria!"
   },
   "physical": {
     "tabTitle": "Discapacidad motora - Tota11y Lost",

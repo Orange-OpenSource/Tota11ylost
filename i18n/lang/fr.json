@@ -296,8 +296,9 @@
     ],
     "validateButton": "Valider",
     "errorHiddenText": "Erreur",
-    "errorMessage": "Les informations indiquées ne sont pas conformes, un peu de mémoire !",
-    "requiredFieldError": "Ce champ est obligatoire"
+    "fieldName": "Question {n}",
+    "requiredFieldError": "Le champ {field} est obligatoire",
+    "errorMessage": "La réponse à la {field} n'est pas conforme, un peu de mémoire !"
   },
   "physical": {
     "tabTitle": "Handicap moteur - Tota11y Lost",
