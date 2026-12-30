@@ -296,9 +296,14 @@
     ],
     "validateButton": "Validate",
     "errorHiddenText": "Error",
-    "fieldName": "Question {n}",
-    "requiredFieldError": "The {field} field is required",
-    "errorMessage": "The answer to {field} is not correct, try to remember!"
+    "requiredFieldError": "Please answer the question \"{question}\"",
+    "wrongAnswers": {
+      "q1": "That's not the right surname, yet it's easy to remember!",
+      "q3": "That's not the year of the diagnosis, try to remember!",
+      "q5": "No, our artist didn't die that year, try to remember!",
+      "q7": "That's not the name of his disease, try to remember it!",
+      "q8": "That's not the right number of self-portraits, count again in your memory!"
+    }
   },
   "physical": {
     "tabTitle": "Motor impairment - Tota11y Lost",

@@ -4,11 +4,13 @@ definePageMeta({ layout: 'without-footer', title: 'memorie.tabTitle' })
 const { t } = useI18n()
 const { goToNextPage } = useNextPage()
 
+type FieldError = '' | 'required' | 'wrong'
+
 const textVisible = ref(false)
 const simulationDisabled = ref(false)
 const showTextButtonUsed = ref(false)
 const answers = ref<string[]>(Array.from({ length: 8 }, () => ''))
-const fieldErrors = ref<string[]>(Array.from({ length: 8 }, () => ''))
+const fieldErrors = ref<FieldError[]>(Array.from({ length: 8 }, () => ''))
 const textSectionRef = ref<HTMLElement | null>(null)
 let hideTimeout: ReturnType<typeof setTimeout> | null = null
 
@@ -60,7 +62,7 @@ function validate() {
   ACTIVE_FIELD_INDICES.forEach((i) => {
     if (answers.value[i]!.trim() === '') {
       hasEmptyField = true
-      requiredErrors[i] = requiredError(i)
+      requiredErrors[i] = 'required'
     }
     else {
       requiredErrors[i] = ''
@@ -80,7 +82,7 @@ function validate() {
     const correct = answers.value[i]!.trim().toLowerCase() === t(`memorie.listOfResponses.${i}`)
     if (!correct) {
       hasWrongField = true
-      wrongErrors[i] = wrongError(i)
+      wrongErrors[i] = 'wrong'
     }
     else {
       wrongErrors[i] = ''
@@ -96,21 +98,21 @@ function validate() {
 // Clears the "required field" error as soon as the user starts typing.
 // A "wrong answer" error is left in place until the next validation attempt.
 function onFieldInput(index: number) {
-  if (fieldErrors.value[index] === requiredError(index)) {
+  if (fieldErrors.value[index] === 'required') {
     fieldErrors.value[index] = ''
   }
 }
-function fieldName(index: number) {
-  return t('memorie.fieldName', { n: ACTIVE_FIELD_INDICES.indexOf(index) + 1 })
+// Built at render time, so the message follows the current language
+function errorText(index: number): string {
+  if (fieldErrors.value[index] === 'required') {
+    return t('memorie.requiredFieldError', { question: t(`memorie.question${index + 1}`) })
+  }
+  if (fieldErrors.value[index] === 'wrong') {
+    return t(`memorie.wrongAnswers.q${index + 1}`)
+  }
+  return ''
 }
 
-function requiredError(index: number) {
-  return t('memorie.requiredFieldError', { field: fieldName(index) })
-}
-
-function wrongError(index: number) {
-  return t('memorie.errorMessage', { field: fieldName(index) })
-}
 onUnmounted(() => {
   if (hideTimeout) {
     clearTimeout(hideTimeout)
@@ -189,7 +191,7 @@ onUnmounted(() => {
               <div class="alert-container">
                 <div class="alert-text-container">
                   <p id="q1-error">
-                    {{ fieldErrors[0] }}
+                    {{ errorText(0) }}
                   </p>
                 </div>
               </div>
@@ -213,7 +215,7 @@ onUnmounted(() => {
               <div class="alert-container">
                 <div class="alert-text-container">
                   <p id="q3-error">
-                    {{ fieldErrors[2] }}
+                    {{ errorText(2) }}
                   </p>
                 </div>
               </div>
@@ -237,7 +239,7 @@ onUnmounted(() => {
               <div class="alert-container">
                 <div class="alert-text-container">
                   <p id="q5-error">
-                    {{ fieldErrors[4] }}
+                    {{ errorText(4) }}
                   </p>
                 </div>
               </div>
@@ -261,7 +263,7 @@ onUnmounted(() => {
               <div class="alert-container">
                 <div class="alert-text-container">
                   <p id="q7-error">
-                    {{ fieldErrors[6] }}
+                    {{ errorText(6) }}
                   </p>
                 </div>
               </div>
@@ -284,7 +286,7 @@ onUnmounted(() => {
               <div class="alert-container">
                 <div class="alert-text-container">
                   <p id="q8-error">
-                    {{ fieldErrors[7] }}
+                    {{ errorText(7) }}
                   </p>
                 </div>
               </div>

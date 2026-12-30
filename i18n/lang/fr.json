@@ -296,9 +296,14 @@
     ],
     "validateButton": "Valider",
     "errorHiddenText": "Erreur",
-    "fieldName": "Question {n}",
-    "requiredFieldError": "Le champ {field} est obligatoire",
-    "errorMessage": "La réponse à la {field} n'est pas conforme, un peu de mémoire !"
+    "requiredFieldError": "Veuillez répondre à la question « {question} »",
+    "wrongAnswers": {
+      "q1": "Ce n'est pas le bon nom de famille, il est pourtant simple à retenir !",
+      "q3": "Ce n'est pas l'année du diagnostic, un petit effort de mémoire !",
+      "q5": "Non, notre artiste n'est pas mort cette année-là, un peu de mémoire !",
+      "q7": "Ce n'est pas le nom de sa maladie, essayez de vous en souvenir !",
+      "q8": "Ce n'est pas le bon nombre d'autoportraits, recomptez dans vos souvenirs !"
+    }
   },
   "physical": {
     "tabTitle": "Handicap moteur - Tota11y Lost",
