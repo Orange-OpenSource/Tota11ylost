@@ -297,8 +297,14 @@
     ],
     "validateButton": "Validar",
     "errorHiddenText": "Error",
-    "errorMessage": "La información indicada no es correcta, ¡un poco de memoria!",
-    "requiredFieldError": "Este campo es obligatorio"
+    "requiredFieldError": "Responda a la pregunta «{question}»",
+    "wrongAnswers": {
+      "q1": "No es el apellido correcto, ¡y eso que es fácil de recordar!",
+      "q3": "No es el año del diagnóstico, ¡un pequeño esfuerzo de memoria!",
+      "q5": "No, nuestro artista no murió ese año, ¡un poco de memoria!",
+      "q7": "No es el nombre de su enfermedad, ¡intente recordarlo!",
+      "q8": "No es el número correcto de autorretratos, ¡vuelva a contar en sus recuerdos!"
+    }
   },
   "physical": {
     "tabTitle": "Discapacidad motora - Tota11y Lost",
