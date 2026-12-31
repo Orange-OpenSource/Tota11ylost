@@ -1,0 +1,94 @@
+// Tota11y Lost - Puzzle Game styles
+// SPDX-License-Identifier: AGPL-3.0-or-later / Copyright (c) Orange SA
+
+// Grip gauge
+.grip-gauge-container {
+  max-width: 500px;
+}
+
+.grip-gauge-track {
+  height: 24px;
+  background: #e0e0e0;
+  border: 2px solid #333;
+}
+
+.grip-gauge-fill {
+  transition: width 0.1s linear;
+}
+
+.gauge-high { background: #2e7d32; }
+.gauge-medium { background: #f57c00; }
+.gauge-low { background: #c62828; }
+
+.grip-gauge-value {
+  min-width: 3em;
+}
+
+// Puzzle board
+.puzzle-board {
+  touch-action: none;
+}
+
+.target-grid {
+  border: 2px dashed #000000;
+}
+
+// Internal divider lines: one 1px dashed line per boundary, centered on its position
+.target-grid-line--v {
+  width: 0;
+  border-left: 1px dashed #000000;
+}
+
+.target-grid-line--h {
+  height: 0;
+  border-top: 1px dashed #000000;
+}
+
+// Pieces
+.puzzle-piece {
+  cursor: grab;
+  border: 2px solid #333;
+  border-radius: 4px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.2s;
+  z-index: 10;
+
+  &:active,
+  &.piece-dragging {
+    cursor: grabbing;
+    box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.4);
+    z-index: 20;
+  }
+
+  &.piece-locked {
+    cursor: default;
+    border-color: #2e7d32;
+    box-shadow: 0 0 8px rgba(46, 125, 50, 0.5);
+    z-index: 5;
+  }
+}
+
+// Victory
+.victory-message {
+  font-size: 1.5rem;
+  color: #2e7d32;
+  animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+// Next button
+.puzzle-next-button {
+  font-size: var(--bs-font-size-label-medium);
+  line-height: var(--bs-font-line-height-label-medium);
+}
+
+@media (max-width: 735.98px) {
+  .puzzle-next-button {
+    --bs-btn-padding-start: 16px;
+    --bs-btn-padding-end: 16px;
+  }
+}

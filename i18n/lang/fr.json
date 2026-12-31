@@ -591,7 +591,8 @@
     "gripGauge": "Jauge de préhension",
     "pieceLabel": "Pièce {n}",
     "pieceImageLabel": "Image {n}",
-    "victory": "Bravo ! Puzzle terminé !"
+    "victory": "Bravo ! Puzzle terminé !",
+    "nextButton": "Passer à l'épreuve suivante"
   },
   "contrast": {
     "tabTitle": "Contrast - Tota11y Lost",

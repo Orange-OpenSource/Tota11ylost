@@ -4,6 +4,7 @@
 import type { PuzzlePiece } from '~/composables/usePuzzleDrag'
 
 definePageMeta({ layout: 'without-footer', title: 'puzzleGame.tabTitle' })
+const boardRef = ref<HTMLElement | null>(null)
 
 const { goToNextPage } = useNextPage()
 
@@ -11,64 +12,80 @@ const { goToNextPage } = useNextPage()
 const IMAGE_SRC = '/game-assets/puzzle/MULTI-SCREEN_RGB.png'
 const COLS = 2
 const ROWS = 2
-const PIECE_W = 200
-const PIECE_H = 200
-const BOARD_W = COLS * PIECE_W
-const BOARD_H = ROWS * PIECE_H
+const MAX_PIECE_SIZE = 200
 
-// Pieces are placed near the 4 corners of the puzzle section, around a
-// centered target grid — this maximizes the drag distance for each piece.
-// The section's actual size is measured at runtime (see measureContainer),
-// so the corners always match the real width/height of the page section,
-// not a fixed guessed value.
-const CORNER_INSET = 40 // distance from the section edge to a corner piece
-const CORNER_JITTER = 15 // small random offset so corner positions aren't identical every time
-const DEFAULT_CONTAINER_H = 550
+// Wide screens: the pieces are staged in the 4 corners, left and right of the grid.
+// Narrow screens: they are staged above and below it, and they shrink to fit the width.
+const WIDE_CORNER_INSET = 40
+const NARROW_CORNER_INSET = 8
+const NARROW_GAP = 16 // space between a row of pieces and the target grid
+const WIDE_CONTAINER_H = 550
+const WIDE_MIN_WIDTH = 2 * COLS * MAX_PIECE_SIZE + 2 * WIDE_CORNER_INSET // 880px
 
-const containerSize = reactive({ width: 900, height: DEFAULT_CONTAINER_H })
+// Only the width will be measured: the height is computed from it
+const containerWidth = ref(900)
+
+const isWide = computed(() => containerWidth.value >= WIDE_MIN_WIDTH)
+const cornerInset = computed(() => (isWide.value ? WIDE_CORNER_INSET : NARROW_CORNER_INSET))
+const pieceSize = computed(() => {
+  if (isWide.value) return MAX_PIECE_SIZE
+  const available = (containerWidth.value - 2 * cornerInset.value) / COLS
+  return Math.min(MAX_PIECE_SIZE, Math.floor(available))
+})
+const boardWidth = computed(() => COLS * pieceSize.value)
+const boardHeight = computed(() => ROWS * pieceSize.value)
+// Narrow screens: a row of pieces, the grid, then another row of pieces
+const containerHeight = computed(() => (isWide.value
+  ? WIDE_CONTAINER_H
+  : boardHeight.value + 2 * (pieceSize.value + NARROW_GAP + cornerInset.value)))
 
 // Grid is centered both horizontally and vertically in the section
-const GRID_OFFSET_X = computed(() => (containerSize.width - BOARD_W) / 2)
-const GRID_OFFSET_Y = computed(() => (containerSize.height - BOARD_H) / 2)
+const gridOffsetX = computed(() => (containerWidth.value - boardWidth.value) / 2)
+const gridOffsetY = computed(() => (containerHeight.value - boardHeight.value) / 2)
 
-// Container ref for bounds
-const boardRef = ref<HTMLElement | null>(null)
+const CORNER_JITTER = 15 // small random offset so corner positions aren't identical every time
 
-// Measure the real rendered size of the puzzle section so corner positions
-// match the actual section edges, whatever the screen width is.
+// Measure the real rendered width of the puzzle section.
+// The height is not measured: it is computed by containerHeight.
 function measureContainer() {
   const el = boardRef.value
   if (!el) return
-  containerSize.width = el.clientWidth
-  containerSize.height = el.clientHeight
+  containerWidth.value = el.clientWidth
 }
-
-// Generate target positions (2×2 grid, centered in the section)
+// Target position of a piece in the centered grid
+function targetX(id: number) {
+  return gridOffsetX.value + pieceCol(id) * pieceSize.value
+}
+function targetY(id: number) {
+  return gridOffsetY.value + pieceRow(id) * pieceSize.value
+}
+// Generate the pieces with their target positions (2×2 grid, centered in the section)
 function createPieces(): PuzzlePiece[] {
   const targets: PuzzlePiece[] = []
-  let id = 0
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      targets.push({
-        id: id++,
-        x: 0,
-        y: 0,
-        targetX: GRID_OFFSET_X.value + c * PIECE_W,
-        targetY: GRID_OFFSET_Y.value + r * PIECE_H,
-        locked: false,
-      })
-    }
+  for (let id = 0; id < COLS * ROWS; id++) {
+    targets.push({
+      id,
+      x: 0,
+      y: 0,
+      targetX: targetX(id),
+      targetY: targetY(id),
+      locked: false,
+    })
   }
   return targets
 }
 
 // The 4 corner slots pieces are shuffled into (top-left, top-right, bottom-left, bottom-right)
 function getCornerSlots() {
+  const left = cornerInset.value
+  const top = cornerInset.value
+  const right = containerWidth.value - pieceSize.value - cornerInset.value
+  const bottom = containerHeight.value - pieceSize.value - cornerInset.value
   return [
-    { x: CORNER_INSET, y: CORNER_INSET },
-    { x: containerSize.width - PIECE_W - CORNER_INSET, y: CORNER_INSET },
-    { x: CORNER_INSET, y: containerSize.height - PIECE_H - CORNER_INSET },
-    { x: containerSize.width - PIECE_W - CORNER_INSET, y: containerSize.height - PIECE_H - CORNER_INSET },
+    { x: left, y: top },
+    { x: right, y: top },
+    { x: left, y: bottom },
+    { x: right, y: bottom },
   ]
 }
 
@@ -104,7 +121,6 @@ const {
   },
   onComplete() {
     completed.value = true
-    setTimeout(() => goToNextPage(), 1500)
   },
   onGaugeUpdate(value) {
     gaugeValue.value = value
@@ -152,21 +168,17 @@ function pieceRow(id: number) {
 function pieceCol(id: number) {
   return id % COLS
 }
-
-function onWindowResize() {
-  measureContainer()
-  // Recompute the grid target for every piece against the new section size.
-  // Locked pieces are moved to follow the grid; unlocked, non-dragged pieces
-  // are re-shuffled into the (possibly moved) corners.
+// Recompute the grid target of every piece against the current section size.
+// Locked pieces follow the grid; unlocked, non-dragged pieces are re-shuffled
+// into the (possibly moved) corners.
+function placePieces() {
   const toReshuffle: PuzzlePiece[] = []
-  pieces.forEach((p, i) => {
-    const tx = GRID_OFFSET_X.value + pieceCol(i) * PIECE_W
-    const ty = GRID_OFFSET_Y.value + pieceRow(i) * PIECE_H
-    p.targetX = tx
-    p.targetY = ty
+  pieces.forEach((p) => {
+    p.targetX = targetX(p.id)
+    p.targetY = targetY(p.id)
     if (p.locked) {
-      p.x = tx
-      p.y = ty
+      p.x = p.targetX
+      p.y = p.targetY
     }
     else if (activePiece.value?.id !== p.id) {
       toReshuffle.push(p)
@@ -174,16 +186,15 @@ function onWindowResize() {
   })
   shufflePieces(toReshuffle)
 }
+function onWindowResize() {
+  measureContainer()
+  placePieces()
+}
 
 onMounted(async () => {
   await nextTick()
-  measureContainer()
-  // Now that we know the real section size, place the grid target and pieces for real
-  pieces.forEach((p, i) => {
-    p.targetX = GRID_OFFSET_X.value + pieceCol(i) * PIECE_W
-    p.targetY = GRID_OFFSET_Y.value + pieceRow(i) * PIECE_H
-  })
-  shufflePieces(pieces)
+  // Now that the page is displayed, measure the real width and place the pieces
+  onWindowResize()
   window.addEventListener('resize', onWindowResize)
 })
 
@@ -193,282 +204,139 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <ClientOnly>
-    <div class="puzzle-game fs-hm mw-none">
-      <GameHeader :page-title="$t('puzzleGame.pageTitle')" />
+  <div class="puzzle-game fs-hm mw-none min-vh-100 overflow-hidden">
+    <GameHeader :page-title="$t('puzzleGame.pageTitle')" />
 
-      <main>
-        <div class="mx-large">
-          <h2 class="my-small">
-            {{ $t('puzzleGame.descriptionHeading') }}
-          </h2>
-          <p class="fs-hm">
-            {{ $t('puzzleGame.descriptionText1') }}
+    <main class="py-xlarge">
+      <div class="mx-large">
+        <h3 class="my-small">
+          {{ $t('puzzleGame.descriptionHeading') }}
+        </h3>
+        <p class="fs-hm">
+          {{ $t('puzzleGame.descriptionText1') }}
+        </p>
+        <h3>{{ $t('puzzleGame.userTypeHeading') }}</h3>
+        <p class="fs-hm">
+          {{ $t('puzzleGame.userTypeText') }}
+        </p>
+        <h3>{{ $t('puzzleGame.rulesHeading') }}</h3>
+        <ul>
+          <li>{{ $t('puzzleGame.rule1') }}</li>
+          <li>{{ $t('puzzleGame.rule2') }}</li>
+        </ul>
+      </div>
+
+      <!-- Puzzle zone: gauge aligned above the centered target grid, spaced from the instructions -->
+      <div class="mt-3xlarge mx-large d-flex flex-column">
+        <div
+          class="grip-gauge-container w-100 d-flex flex-wrap md:flex-nowrap align-items-center gap-small row-gap-xsmall mx-auto mb-large"
+          role="progressbar"
+          :aria-valuenow="Math.round(gaugeValue)"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          :aria-label="$t('puzzleGame.gripGauge')"
+        >
+          <p class="col-12 md:col-auto fw-bold fs-bm text-nowrap text-center md:text-start m-none">
+            {{ $t('puzzleGame.gripGauge') }}
           </p>
-          <h2>{{ $t('puzzleGame.userTypeHeading') }}</h2>
-          <p class="fs-hm">
-            {{ $t('puzzleGame.userTypeText') }}
-          </p>
-          <h2>{{ $t('puzzleGame.rulesHeading') }}</h2>
-          <ul>
-            <li>{{ $t('puzzleGame.rule1') }}</li>
-            <li>{{ $t('puzzleGame.rule2') }}</li>
-          </ul>
-        </div>
-
-        <!-- Puzzle zone: gauge aligned above the centered target grid, spaced from the instructions -->
-        <div class="puzzle-zone">
-          <div
-            class="grip-gauge-container"
-            role="progressbar"
-            :aria-valuenow="Math.round(gaugeValue)"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            :aria-label="$t('puzzleGame.gripGauge')"
-          >
-            <div class="grip-gauge-label">
-              {{ $t('puzzleGame.gripGauge') }}
-            </div>
-            <div class="grip-gauge-track">
-              <div
-                class="grip-gauge-fill"
-                :style="{ width: gaugeValue + '%' }"
-                :class="{
-                  'gauge-high': gaugeValue > 60,
-                  'gauge-medium': gaugeValue > 25 && gaugeValue <= 60,
-                  'gauge-low': gaugeValue <= 25,
-                }"
-              />
-            </div>
-            <div class="grip-gauge-value">
-              {{ Math.round(gaugeValue) }}%
-            </div>
-          </div>
-
-          <!-- Puzzle board: centered target grid with pieces staged near the 4 corners -->
-          <div
-            ref="boardRef"
-            class="puzzle-board"
-            :style="{ height: containerSize.height + 'px' }"
-            @pointermove="onPointerMove"
-            @pointerup="onPointerUp"
-            @pointercancel="onPointerUp"
-          >
-            <!-- Target grid outline: outer dashed frame + internal divider lines. -->
-            <!-- Lines are positioned as a percentage of the frame itself so they can -->
-            <!-- never extend past its edges, and there is exactly one line per -->
-            <!-- internal boundary (no doubled/overlapping borders). -->
+          <div class="grip-gauge-track flex-fill rounded-pill overflow-hidden">
             <div
-              class="target-grid"
-              :style="{
-                width: BOARD_W + 'px',
-                height: BOARD_H + 'px',
-                left: GRID_OFFSET_X + 'px',
-                top: GRID_OFFSET_Y + 'px',
-              }"
-            >
-              <div
-                v-for="c in COLS - 1"
-                :key="'v-' + c"
-                class="target-grid-line target-grid-line--v"
-                :style="{ left: (c * 100 / COLS) + '%' }"
-              />
-              <div
-                v-for="r in ROWS - 1"
-                :key="'h-' + r"
-                class="target-grid-line target-grid-line--h"
-                :style="{ top: (r * 100 / ROWS) + '%' }"
-              />
-            </div>
-
-            <!-- Puzzle pieces -->
-            <div
-              v-for="piece in pieces"
-              :key="piece.id"
-              class="puzzle-piece"
+              class="grip-gauge-fill h-100 rounded-pill"
+              :style="{ width: gaugeValue + '%' }"
               :class="{
-                'piece-locked': piece.locked,
-                'piece-dragging': activePiece?.id === piece.id,
+                'gauge-high': gaugeValue > 60,
+                'gauge-medium': gaugeValue > 25 && gaugeValue <= 60,
+                'gauge-low': gaugeValue <= 25,
               }"
+            />
+          </div>
+          <p class="grip-gauge-value fw-bold fs-bm text-end m-none">
+            {{ Math.round(gaugeValue) }}%
+          </p>
+        </div>
+
+        <!-- Puzzle board: centered target grid with pieces staged near the 4 corners -->
+        <div
+          ref="boardRef"
+          class="puzzle-board position-relative w-100 user-select-none"
+          :style="{ height: containerHeight + 'px' }"
+          @pointermove="onPointerMove"
+          @pointerup="onPointerUp"
+          @pointercancel="onPointerUp"
+        >
+          <!-- Target grid outline: outer dashed frame + one internal line per boundary -->
+          <div
+            class="target-grid position-absolute "
+            :style="{
+              width: boardWidth + 'px',
+              height: boardHeight + 'px',
+              left: gridOffsetX + 'px',
+              top: gridOffsetY + 'px',
+            }"
+          >
+            <div
+              v-for="c in COLS - 1"
+              :key="'v-' + c"
+              class="target-grid-line--v position-absolute top-0 bottom-0 translate-middle-x"
+              :style="{ left: (c * 100 / COLS) + '%' }"
+            />
+            <div
+              v-for="r in ROWS - 1"
+              :key="'h-' + r"
+              class="target-grid-line--h position-absolute start-0 end-0 translate-middle-y"
+              :style="{ top: (r * 100 / ROWS) + '%' }"
+            />
+          </div>
+
+          <!-- Puzzle pieces -->
+          <div
+            v-for="piece in pieces"
+            :key="piece.id"
+            class="puzzle-piece position-absolute overflow-hidden"
+            :class="{
+              'piece-locked': piece.locked,
+              'piece-dragging': activePiece?.id === piece.id,
+            }"
+            :style="{
+              width: pieceSize + 'px',
+              height: pieceSize + 'px',
+              left: piece.x + 'px',
+              top: piece.y + 'px',
+            }"
+            :aria-label="$t('puzzleGame.pieceLabel', { n: piece.id + 1 })"
+            @pointerdown="(e: PointerEvent) => onPointerDown(e, piece)"
+          >
+            <div
+              class="w-100 h-100 pe-none"
+              role="img"
+              :aria-label="$t('puzzleGame.pieceImageLabel', { n: piece.id + 1 })"
               :style="{
-                width: PIECE_W + 'px',
-                height: PIECE_H + 'px',
-                left: piece.x + 'px',
-                top: piece.y + 'px',
+                backgroundImage: `url(${IMAGE_SRC})`,
+                backgroundSize: `${boardWidth}px ${boardHeight}px`,
+                backgroundPosition: `-${pieceCol(piece.id) * pieceSize}px -${pieceRow(piece.id) * pieceSize}px`,
               }"
-              :aria-label="$t('puzzleGame.pieceLabel', { n: piece.id + 1 })"
-              @pointerdown="(e: PointerEvent) => onPointerDown(e, piece)"
-            >
-              <div
-                class="piece-image"
-                role="img"
-                :aria-label="$t('puzzleGame.pieceImageLabel', { n: piece.id + 1 })"
-                :style="{
-                  backgroundImage: `url(${IMAGE_SRC})`,
-                  backgroundSize: `${BOARD_W}px ${BOARD_H}px`,
-                  backgroundPosition: `-${pieceCol(piece.id) * PIECE_W}px -${pieceRow(piece.id) * PIECE_H}px`,
-                  width: '100%',
-                  height: '100%',
-                }"
-              />
-            </div>
-          </div>
-
-          <!-- Victory message -->
-          <div v-if="completed" class="victory-message" role="alert">
-            <p>{{ $t('puzzleGame.victory') }}</p>
+            />
           </div>
         </div>
 
-        <div class="mx-large">
-          <GameHints page-id="puzzleGame" large-text @hint="onHint" />
+        <!-- Victory message -->
+        <div role="status">
+          <p v-if="completed" class="victory-message text-center fw-bold p-medium m-none">
+            {{ $t('puzzleGame.victory') }}
+          </p>
         </div>
-      </main>
-    </div>
-  </ClientOnly>
+        <div v-if="completed" class="d-flex justify-content-center mb-large">
+          <button type="button" class="mt-large btn btn-strong puzzle-next-button" @click="goToNextPage">
+            {{ $t('puzzleGame.nextButton') }}
+          </button>
+        </div>
+      </div>
+
+      <div class="mx-large">
+        <GameHints page-id="puzzleGame" large-text @hint="onHint" />
+      </div>
+    </main>
+  </div>
 </template>
 
-<style lang="scss" scoped>
-.puzzle-game {
-  min-height: 100vh;
-  background-color: #f5f5f5;
-  color: #000;
-}
-
-.puzzle-game main {
-  padding: 2rem;
-}
-
-/* Puzzle zone: separated from the instructions text above, gauge aligned with the grid below */
-.puzzle-zone {
-  margin: 3rem auto 0;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Grip gauge */
-.grip-gauge-container {
-  width: 100%;
-  max-width: 500px;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 auto 1.5rem;
-}
-
-.grip-gauge-label {
-  font-weight: 700;
-  white-space: nowrap;
-  font-size: 0.9rem;
-}
-
-.grip-gauge-track {
-  flex: 1;
-  height: 24px;
-  background: #e0e0e0;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 2px solid #333;
-}
-
-.grip-gauge-fill {
-  height: 100%;
-  border-radius: 10px;
-  transition: width 0.1s linear;
-}
-
-.gauge-high { background: #2e7d32; }
-.gauge-medium { background: #f57c00; }
-.gauge-low { background: #c62828; }
-
-.grip-gauge-value {
-  font-weight: 700;
-  font-size: 0.9rem;
-  min-width: 3em;
-  text-align: right;
-}
-
-/* Puzzle board */
-.puzzle-board {
-  position: relative;
-  width: 100%;
-  touch-action: none;
-  user-select: none;
-}
-
-.target-grid {
-  position: absolute;
-  top: 0;
-  left: 0;
-  box-sizing: border-box;
-  border: 2px dashed #999;
-}
-
-/* Internal divider lines: each spans exactly the full width/height of the
-   frame (via top:0/bottom:0 or left:0/right:0), so it can never overflow
-   past the frame's own border, and is centered on its own position with
-   transform so only a single 1px line is drawn per boundary. */
-.target-grid-line {
-  position: absolute;
-}
-
-.target-grid-line--v {
-  top: 0;
-  bottom: 0;
-  width: 0;
-  border-left: 1px dashed #ccc;
-  transform: translateX(-50%);
-}
-
-.target-grid-line--h {
-  left: 0;
-  right: 0;
-  height: 0;
-  border-top: 1px dashed #ccc;
-  transform: translateY(-50%);
-}
-
-/* Pieces */
-.puzzle-piece {
-  position: absolute;
-  cursor: grab;
-  border: 2px solid #333;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
-  transition: box-shadow 0.2s;
-  z-index: 10;
-
-  &:active, &.piece-dragging {
-    cursor: grabbing;
-    box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.4);
-    z-index: 20;
-  }
-
-  &.piece-locked {
-    cursor: default;
-    border-color: #2e7d32;
-    box-shadow: 0 0 8px rgba(46, 125, 50, 0.5);
-    z-index: 5;
-  }
-}
-
-.piece-image {
-  pointer-events: none;
-}
-
-/* Victory */
-.victory-message {
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #2e7d32;
-  padding: 1rem;
-  animation: pulse 0.5s ease-in-out;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-</style>
+<style lang="scss" scoped src="~/assets/styles/game-puzzle.scss"></style>
