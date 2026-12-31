@@ -222,6 +222,7 @@ export function usePuzzleDrag(options: PuzzleDragOptions = {}) {
   }
 
   function endDrag() {
+    gripGauge.value = 100
     isDragging.value = false
     tremorOffset.x = 0
     tremorOffset.y = 0

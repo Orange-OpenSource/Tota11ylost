@@ -597,7 +597,8 @@
     "gripGauge": "Barra de agarre",
     "pieceLabel": "Pieza {n}",
     "pieceImageLabel": "Imagen {n}",
-    "victory": "¡Bien hecho! ¡Puzzle completado!"
+    "victory": "¡Bien hecho! ¡Puzzle completado!",
+    "nextButton": "Pasar a la siguiente prueba"
   },
   "contrast": {
     "tabTitle": "Contrast - Tota11y Lost",
